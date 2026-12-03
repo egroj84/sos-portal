@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOS Portal · Manual de recuperación</title>
+<meta name="description" content="Manual de recuperación del Portal de Seguridad y sus aplicaciones: qué hacer si algo falla.">
+<meta name="theme-color" content="#14365c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOS Portal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{
+  --azul:#14365c;--azul2:#1f5a96;--azul-claro:#e8f0f9;--fondo:#f2f3f7;--tarjeta:#fff;--texto:#1b2430;--suave:#5d6878;--linea:#dde2ea;
+  --rojo:#c0392b;--rojo-claro:#fdecea;--ambar:#a86400;--ambar-claro:#fff4dd;--verde:#1e7d4f;--verde-claro:#e4f5ec;
+  --radio:14px;--sombra:0 1px 2px rgba(20,40,70,.06),0 2px 10px rgba(20,40,70,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{--azul:#0e2a49;--azul2:#6ea8e8;--azul-claro:#182a40;--fondo:#0f1319;--tarjeta:#1a2029;--texto:#e7ebf1;--suave:#9aa5b4;--linea:#2b3340;
+    --rojo:#ff7a6b;--rojo-claro:#3a1e1c;--ambar:#f0b04a;--ambar-claro:#33280f;--verde:#5fd39a;--verde-claro:#14301f;--sombra:none}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto)}
+button{font:inherit;color:inherit}
+a{color:var(--azul2)}
+.barra{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;display:flex;align-items:center;gap:10px;min-height:56px}
+.barra h1{font-size:18px;margin:0;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .atras{background:rgba(255,255,255,.14);border:0;border-radius:10px;padding:7px 12px 7px 9px;font-weight:600;color:#fff;display:none}
+.barra .atras.si{display:block}
+.barra .ico{background:none;border:0;color:#fff;font-size:22px;padding:4px 6px}
+main{padding:14px 14px calc(env(safe-area-inset-bottom) + 40px);max-width:760px;margin:0 auto}
+.buscar{position:relative;margin:2px 0 14px}
+.buscar input{width:100%;font-size:17px;padding:13px 14px 13px 42px;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto);outline:none;-webkit-appearance:none}
+.buscar input:focus{border-color:var(--azul2)}
+.buscar span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--suave)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -14px 4px;padding-left:14px;padding-right:14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--linea);background:var(--tarjeta);border-radius:999px;padding:7px 13px;font-size:15px;white-space:nowrap}
+.chip.on{background:var(--azul2);border-color:var(--azul2);color:#fff}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin:22px 4px 8px;font-weight:700}
+.grupo{background:var(--tarjeta);border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden}
+.fila{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--linea);text-decoration:none;color:inherit;cursor:pointer}
+.fila:first-child{border-top:0}
+.fila:active{background:var(--azul-claro)}
+.fila .e{font-size:24px;width:30px;text-align:center;flex:0 0 30px}
+.fila .t{flex:1;min-width:0}
+.fila .t b{display:block;font-weight:600;font-size:16px}
+.fila .t small{display:block;color:var(--suave);font-size:14px;margin-top:2px}
+.fila .f{color:var(--suave);font-size:20px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;margin:4px 4px 0 0;letter-spacing:.02em}
+.tag.todos{background:var(--verde-claro);color:var(--verde)}
+.tag.insp{background:var(--ambar-claro);color:var(--ambar)}
+.tag.resp{background:var(--rojo-claro);color:var(--rojo)}
+.tag.app{background:var(--azul-claro);color:var(--azul2)}
+.urgente{text-decoration:none;background:var(--rojo-claro);border:1px solid rgba(192,57,43,.25);color:var(--texto);border-radius:var(--radio);padding:13px 14px;margin:0 0 4px;display:flex;gap:12px;align-items:flex-start}
+.urgente b{color:var(--rojo)}
+.tarjeta{background:var(--tarjeta);border-radius:var(--radio);box-shadow:var(--sombra);padding:16px;margin:0 0 12px}
+.sintoma{border-left:4px solid var(--azul2);background:var(--azul-claro);border-radius:10px;padding:10px 12px;margin:10px 0 2px;font-size:16px}
+.sintoma q{font-style:italic}
+.cab h3{font-size:22px;line-height:1.2;margin:2px 0 6px}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+.paso{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--linea)}
+.paso:first-child{border-top:0}
+.paso .n{flex:0 0 32px;height:32px;border-radius:50%;border:2px solid var(--azul2);color:var(--azul2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:none;padding:0}
+.paso.hecho .n{background:var(--verde);border-color:var(--verde);color:#fff}
+.paso.hecho .tx{opacity:.55}
+.paso .tx{flex:1;min-width:0}
+.paso .tx p{margin:0 0 6px}
+.paso .tx p:last-child{margin:0}
+.ruta{display:inline;background:var(--azul-claro);color:var(--azul2);border-radius:6px;padding:1px 6px;font-weight:600;font-size:15px;white-space:normal}
+.btnapp{display:inline-block;border:1px solid var(--linea);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-weight:700;font-size:14px;background:var(--tarjeta)}
+code,.arch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--fondo);border:1px solid var(--linea);border-radius:6px;padding:1px 5px;word-break:break-word}
+.ojo{border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:16px}
+.ojo.mal{background:var(--rojo-claro)}
+.ojo.aviso{background:var(--ambar-claro)}
+.ojo.bien{background:var(--verde-claro)}
+.ojo b:first-child{display:block;margin-bottom:3px}
+.tabla{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 2px}
+.tabla th,.tabla td{text-align:left;padding:7px 6px;border-top:1px solid var(--linea);vertical-align:top}
+.tabla th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--suave);border-top:0}
+.tabla td code{font-size:12.5px;white-space:nowrap;word-break:normal}
+.desliza{overflow-x:auto;margin:0 -4px}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.boton{border:0;border-radius:12px;padding:12px 16px;font-weight:600;background:var(--azul2);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.boton.sec{background:var(--azul-claro);color:var(--azul2)}
+.prog{height:6px;border-radius:3px;background:var(--linea);overflow:hidden;margin:10px 0 2px}
+.prog i{display:block;height:100%;background:var(--verde);width:0;transition:width .2s}
+.nota{color:var(--suave);font-size:14px;margin:10px 4px 0}
+.pregunta{font-weight:700;font-size:18px;margin:4px 0 10px}
+.opcion{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:var(--tarjeta);border-radius:12px;padding:13px 14px;margin:0 0 8px;font-weight:600}
+.opcion:active{background:var(--azul-claro)}
+.opcion small{display:block;font-weight:400;color:var(--suave);font-size:14px}
+.vacio{text-align:center;color:var(--suave);padding:30px 10px}
+label.campo{display:block;font-size:14px;color:var(--suave);margin:10px 0 4px}
+label.campo + input{width:100%;font-size:17px;padding:11px 12px;border-radius:10px;border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto)}
+.pie{text-align:center;color:var(--suave);font-size:13px;margin-top:26px}
+.oculto{display:none!important}
+.mapa{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;white-space:pre;overflow-x:auto;background:var(--fondo);border-radius:10px;padding:10px 12px;margin:8px 0}
+.arbol{list-style:none;margin:8px 0;padding:10px 12px;background:var(--fondo);border-radius:10px}
+.arbol li{padding:5px 0 5px calc(var(--n,0) * 16px);border-top:1px solid var(--linea)}
+.arbol li:first-child{border-top:0}
+.arbol code{background:none;border:0;padding:0;font-weight:600;color:var(--azul2)}
+.arbol small{display:block;color:var(--suave);font-size:13.5px}
+
+/* ---------- ILUSTRACIONES (imitan la pantalla del ordenador: siempre en claro) ---------- */
+.il{margin:12px 0 4px;border-radius:12px;overflow:hidden;border:1px solid #c9d1dc;background:#fff;color:#1b2430;font-size:13px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.il-pie{display:block;font-size:12.5px;color:var(--suave);margin:4px 2px 0;text-align:center}
+.mano{display:inline-block;animation:toque 1.4s ease-in-out infinite;margin-left:4px;font-size:16px;vertical-align:middle}
+@keyframes toque{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-4px)}}
+.resalta{outline:3px solid #f5a623;outline-offset:2px;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{0%,100%{outline-color:#f5a623}50%{outline-color:rgba(245,166,35,.25)}}
+@media (prefers-reduced-motion:reduce){.mano,.resalta{animation:none}}
+/* ventana de aviso de Windows */
+.dlg-t{background:#f3f3f3;border-bottom:1px solid #e1e1e1;padding:6px 10px;font-size:12px;display:flex;justify-content:space-between;color:#333}
+.dlg-c{padding:12px 12px 4px;display:flex;gap:10px}
+.dlg-i{font-size:24px;line-height:1}
+.dlg-m{white-space:pre-line}
+.dlg-b{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px 12px;flex-wrap:wrap}
+.bt{border:1px solid #b9c2cf;background:#fbfbfb;border-radius:5px;padding:5px 12px;font-size:12.5px;font-weight:600;color:#1b2430;white-space:nowrap}
+.bt.pri{background:#1f5a96;border-color:#1f5a96;color:#fff}
+.bt.pel{background:#c0392b;border-color:#c0392b;color:#fff}
+/* barra de una aplicación */
+.app-h{background:#14365c;color:#fff;padding:7px 9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.app-h b{font-size:12.5px;margin-right:4px}
+.tab{font-size:10.5px;padding:3px 6px;border-radius:4px;background:rgba(255,255,255,.12);font-weight:700;letter-spacing:.02em}
+.tab.on{background:#fff;color:#14365c}
+.app-d{margin-left:auto;display:flex;gap:4px;align-items:center}
+.est-mal{background:#c0392b;color:#fff;font-weight:800;font-size:10.5px;border-radius:4px;padding:3px 6px}
+.app-c{padding:10px 10px 12px;background:#f4f6f9}
+.app-c .bt{margin:3px 4px 3px 0;display:inline-block}
+.app-sec{font-size:11px;font-weight:800;color:#5d6878;letter-spacing:.05em;margin:6px 0 3px}
+/* pantalla de inicio de una aplicación */
+.ini{text-align:center;padding:16px 12px 16px;background:#f4f6f9}
+.ini h4{margin:0 0 2px;color:#14365c;font-size:15px;letter-spacing:.03em}
+.ini small{color:#5d6878;font-size:11px}
+.ini p{margin:10px 0;text-align:left;background:#fff;border:1px solid #e1e6ee;border-radius:8px;padding:8px 10px;white-space:pre-line}
+.ini .bt{display:inline-block;margin:4px 3px;padding:7px 12px}
+/* explorador de archivos */
+.exp-r{background:#f3f3f3;border-bottom:1px solid #e1e1e1;padding:6px 10px;font-size:12px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-f{display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid #f0f0f0;font-size:12.5px}
+.exp-f:first-of-type{border-top:0}
+.exp-f .ic{width:18px;text-align:center;flex:0 0 18px}
+.exp-f .nm{flex:1;min-width:0;word-break:break-word}
+.exp-f .mt{color:#7a8594;font-size:11px;white-space:nowrap}
+.exp-f.sel{background:#cce4f7}
+.exp-f.nuevo{background:#e4f5ec}
+.exp-f.no{background:#fdecea}
+.viejo{text-decoration:line-through;color:#c0392b}
+.flecha{color:#7a8594;margin:0 4px}
+.nuevo-n{color:#1e7d4f;font-weight:700}
+/* teclas */
+.teclas{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 8px;background:#f4f6f9;flex-wrap:wrap}
+.tecla{min-width:40px;text-align:center;border:1px solid #b9c2cf;border-bottom-width:4px;border-radius:7px;background:#fff;padding:6px 10px;font-weight:800;font-size:14px;color:#1b2430}
+.mas{color:#7a8594;font-weight:800}
+/* administrador de tareas */
+.tm-f{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid #f0f0f0;font-size:12.5px}
+.tm-f .nm{flex:1}
+.tm-f.sel{background:#cce4f7}
+/* lista para elegir (RESTAURAR COPIA, COPIAS…) */
+.lst{margin:8px 10px;border:1px solid #c9d1dc;border-radius:6px;overflow:hidden;background:#fff}
+.lst div{padding:5px 8px;border-top:1px solid #f0f0f0;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.lst div:first-child{border-top:0}
+.lst .sel{background:#1f5a96;color:#fff}
+.lst .gr{color:#7a8594}
+/* cadena de pasos */
+.flujo{display:flex;flex-direction:column;gap:0;padding:10px 12px;background:#f4f6f9}
+.flujo .c{background:#fff;border:1px solid #d6dde7;border-radius:9px;padding:7px 10px;display:flex;gap:8px;align-items:center}
+.flujo .c b{display:block;font-size:13px}
+.flujo .c small{color:#5d6878;font-size:11.5px}
+.flujo .c .ic{font-size:20px}
+.flujo .ab{text-align:center;color:#7a8594;font-size:12px;padding:2px 0}
+/* portal */
+.ptl-h{background:linear-gradient(135deg,#14365c,#1f5a96);color:#fff;padding:9px 10px;display:flex;align-items:center;gap:6px}
+.ptl-h b{font-size:13px;flex:1}
+.ptl-c{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;background:#f4f6f9}
+.ptl-c span{background:#fff;border:1px solid #e1e6ee;border-radius:8px;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:700;color:#14365c}
+.ptl-c span i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+/* glosario */
+.glo dt{font-weight:700;margin-top:12px}
+.glo dd{margin:2px 0 0;color:var(--texto)}
+.glo dt:first-child{margin-top:0}
+/* primeros auxilios (inicio) */
+.aux{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 4px}
+.aux a{background:var(--tarjeta);box-shadow:var(--sombra);border-radius:12px;padding:10px 6px;text-align:center;text-decoration:none;color:var(--texto);font-size:13px;font-weight:600;line-height:1.2}
+.aux a span{display:block;font-size:24px;margin-bottom:4px}
+/* rutas de tu instalación */
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.entrada{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto);-webkit-appearance:none}
+.entrada:focus{outline:none;border-color:var(--azul2)}
+.rutas{margin:12px 0 0;border:1px dashed var(--azul2);border-radius:10px;padding:8px 10px;background:var(--tarjeta)}
+.rutas summary{font-weight:700;color:var(--azul2);cursor:pointer}
+.ruta-l{margin:7px 0 0}
+.ruta-l small{display:block;color:var(--suave);font-size:12.5px}
+.ruta-l code{display:block;font-size:13px;margin-top:2px;word-break:break-all}
+.fila.suave{background:var(--tarjeta)}
+.tarjeta-fila{border-radius:var(--radio);box-shadow:var(--sombra);margin:12px 0 0;border-top:0}
+.cab .fila.suave{margin:12px -4px 0;border:1px dashed var(--azul2);border-radius:10px}
+.fila .t small.mono,.fila .t b.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all}
+.ayuda-ruta{margin-top:10px}
+.ayuda-ruta summary{color:var(--azul2);font-weight:600;cursor:pointer}
+label.campo small{color:var(--suave)}
+</style>
+</head>
+<body>
+<header class="barra">
+  <button class="atras" id="atras" aria-label="Atrás">‹ Atrás</button>
+  <h1 id="titulo">SOS Portal</h1>
+  <button class="ico" id="b-ajustes" aria-label="Ajustes">⚙︎</button>
+</header>
+<main id="vista"></main>
+
+<script>
+'use strict';
+/* =====================================================================
+   SOS PORTAL · Manual de recuperación del Portal de Seguridad
+   Todo el contenido está aquí: APPS, ilustraciones, GUIAS, DIAG y SECCIONES.
+   No hay contraseñas en este archivo: es público.
+   ===================================================================== */
+const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- LAS APLICACIONES y cómo se llaman sus archivos ----------
+const APPS = [
+  { id: 'portal', n: 'Portal de Seguridad', e: '🛡️' },
+  { id: 'pd', n: 'Parte diario', e: '📋', T: 'PARTE DIARIO', db: 'PARTE DIARIO.db', libro: 'PARTE_DIARIO_2026.json', copia: 'PARTE_DIARIO_2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL PARTE DIARIO' },
+  { id: 'pe', n: 'Pertenencias', e: '🎒', T: 'PERTENENCIAS', db: 'PERTENENCIAS.db', libro: 'PERTENENCIAS 2026.json', copia: 'PERTENENCIAS 2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL REGISTRO' },
+  { id: 'op', n: 'Objetos perdidos', e: '🔎', T: 'OBJETOS PERDIDOS', db: 'OBJETOS PERDIDOS.db', libro: 'OBJETOS PERDIDOS 2026.json', copia: 'OBJETOS PERDIDOS 2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL REGISTRO' },
+  { id: 'rp', n: 'Revisión de pulsadores', e: '🔔', T: 'REVISION DE PULSADORES', db: 'REVISION DE PULSADORES.db', libro: 'REVISION_PULSADORES_URG_2026.json', copia: 'REVISION_PULSADORES_URG_2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR LAS REVISIONES' },
+  { id: 'll', n: 'Llavero', e: '🔑', T: 'LLAVERO', db: 'LLAVERO.db', libro: 'LLAVERO.json', copia: 'LLAVERO - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL LLAVERO' }
+];
+const APPS_DATOS = APPS.filter(a => a.db);
+const DATOS = APPS_DATOS.map(a => a.id);
+const nombreApp = id => (APPS.find(a => a.id === id) || {}).n || id;
+
+// ---------- QUIÉN puede hacerlo ----------
+const QUIEN = { todos: ['todos', 'Cualquiera'], insp: ['insp', 'Inspector'], resp: ['resp', 'Avisa al Inspector'] };
+
+// ---------- atajos de texto ----------
+const R = t => '<span class="ruta">' + t + '</span>';      // ruta de menús: CONTROL ▸ …
+const B = t => '<span class="btnapp">' + t + '</span>';    // botón de la aplicación
+const A = t => '<span class="arch">' + t + '</span>';      // archivo o carpeta
+const P = t => '<p>' + t + '</p>';
+const PT = '⟪P⟫';                                  // carpeta del portal (o «la carpeta del portal»)
+const DT = id => '⟪D:' + id + '⟫';                 // carpeta de datos de una aplicación
+
+// =====================================================================
+// ILUSTRACIONES: dibujos de lo que se ve en el ordenador (HTML, sin imágenes)
+// =====================================================================
+const MANO = '<span class="mano">👆</span>';
+const pie = t => t ? '<small class="il-pie">' + t + '</small>' : '';
+// botón: pri (azul), pel (rojo), ok (resaltado con la mano)
+const bt = (t, c, ok) => '<span class="bt' + (c ? ' ' + c : '') + (ok ? ' resalta' : '') + '">' + h(t) + '</span>' + (ok ? MANO : '');
+// ventana de aviso de Windows / de la aplicación
+function dlg(titulo, msg, botones, o = {}) {
+  return '<div class="il"><div class="dlg-t"><span>' + h(titulo) + '</span><span>✕</span></div><div class="dlg-c"><span class="dlg-i">' + (o.ic || '⚠️') + '</span><div class="dlg-m">' + msg + '</div></div>' +
+    (o.extra || '') + '<div class="dlg-b">' + botones.map((b, i) => bt(b, i === botones.length - 1 ? (o.pel ? 'pel' : 'pri') : '', i === o.ok)).join('') + '</div></div>' + pie(o.pie);
+}
+// barra de una aplicación (pestañas, GUARDAR, SALIR…)
+function appBar(app, tab, o = {}) {
+  const tabs = ['AYUDA', 'REGISTRO', 'IMPRIMIR', 'CONTROL'];
+  return '<div class="il"><div class="app-h"><b>' + h(app) + '</b>' + tabs.map(t => '<span class="tab' + (t === tab ? ' on' + (o.marcaTab ? ' resalta' : '') : '') + '">' + t + '</span>').join('') +
+    '<span class="app-d">' + (o.estado ? '<span class="est-mal resalta">' + h(o.estado) + '</span>' : '') + (o.marcaGuardar ? bt('GUARDAR', 'pri', true) : '<span class="tab">GUARDAR</span>') + '<span class="tab">SALIR</span></span></div>' +
+    (o.cuerpo ? '<div class="app-c">' + o.cuerpo + '</div>' : '') + '</div>' + pie(o.pie);
+}
+// pantalla de inicio de una aplicación
+function ini(app, msg, botones, ok, p) {
+  return '<div class="il"><div class="ini"><h4>' + h(app) + '</h4><small>aplicación portable</small><p>' + msg + '</p>' + botones.map((b, i) => bt(b, i === 0 ? 'pri' : '', i === ok)).join(' ') + '</div></div>' + pie(p);
+}
+// explorador de archivos: filas [icono, nombre (html), detalle, clase: sel | nuevo | no]
+function exp(ruta, filas, p) {
+  return '<div class="il"><div class="exp-r">📁 ' + ruta + '</div>' + filas.map(([ic, nm, mt, c]) => '<div class="exp-f' + (c ? ' ' + c : '') + '"><span class="ic">' + ic + '</span><span class="nm">' + nm + '</span><span class="mt">' + (mt || '') + '</span></div>').join('') + '</div>' + pie(p);
+}
+const ren = (a, b) => '<span class="viejo">' + h(a) + '</span><span class="flecha">→</span><span class="nuevo-n">' + h(b) + '</span>';
+const teclas = (l, p) => '<div class="il"><div class="teclas">' + l.map(t => '<span class="tecla">' + h(t) + '</span>').join('<span class="mas">+</span>') + '</div></div>' + pie(p);
+// lista para elegir dentro de una ventana
+function listaIl(titulo, texto, items, sel, botones, ok, p) {
+  return dlg(titulo, texto, botones, { ic: '🗂️', ok, pie: p, extra: '<div class="lst">' + items.map((t, i) => '<div class="' + (i === sel ? 'sel' : '') + '">' + h(t) + '</div>').join('') + '</div>' });
+}
+// cadena de pasos: [icono, título, detalle]
+const flujo = (l, p) => '<div class="il"><div class="flujo">' + l.map(([ic, t, s]) => '<div class="c"><span class="ic">' + ic + '</span><span><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span></div>').join('<div class="ab">▼ si no está</div>') + '</div></div>' + pie(p);
+// portada del portal
+function portal(o = {}) {
+  return '<div class="il"><div class="ptl-h"><b>🛡️ PORTAL DE SEGURIDAD</b>' + (o.usuarios ? '<span class="tab">USUARIOS</span>' : '') + bt('CONFIGURAR', '', !!o.config) + '</div>' +
+    (o.aviso ? '<div style="background:#fdecea;color:#c0392b;padding:7px 10px;font-size:12px;font-weight:600">' + o.aviso + '</div>' : '') +
+    '<div class="ptl-c">' + [['📋', 'PARTE DIARIO'], ['🎒', 'PERTENENCIAS'], ['🔎', 'OBJETOS PERDIDOS'], ['🔔', 'PULSADORES'], ['🔑', 'LLAVERO'], ['📄', 'DOCUMENTOS']].map(([i, t]) => '<span' + (o.app === t ? ' class="resalta"' : '') + '><i>' + i + '</i>' + t + '</span>').join('') + '</div></div>' + pie(o.pie);
+}
+// administrador de tareas de Windows
+const tm = p => '<div class="il"><div class="dlg-t"><span>Administrador de tareas</span><span>✕</span></div>' +
+  [['🌐', 'Microsoft Edge', ''], ['🛡️', 'PORTAL DE SEGURIDAD (4)', 'sel'], ['📁', 'Explorador de Windows', '']].map(([i, n, c]) => '<div class="tm-f ' + c + '"><span>' + i + '</span><span class="nm">' + n + '</span></div>').join('') +
+  '<div class="dlg-b">' + bt('Finalizar tarea', 'pri', true) + '</div></div>' + pie(p);
+
+// tabla con los nombres de cada aplicación
+function tablaNombres(cols) {
+  const T = { db: 'Base de datos', libro: 'Libro en .json', copia: 'Copia automática (ejemplo)', abrir: 'Botón de inicio' };
+  return '<div class="desliza"><table class="tabla"><tr><th>Aplicación</th>' + cols.map(c => '<th>' + T[c] + '</th>').join('') + '</tr>' +
+    APPS_DATOS.map(a => '<tr><td>' + a.e + ' ' + a.n + '</td>' + cols.map(c => '<td><code>' + a[c] + '</code></td>').join('') + '</tr>').join('') + '</table></div>';
+}
+
+// =====================================================================
+// LAS GUÍAS
+// t: título · s: cuándo usarla · apps ('todas' = cualquiera) · q: quién · pasos (HTML) · extra (función) ·
+// ojo: avisos [tipo bien|aviso|mal, título, texto] · sig: guías relacionadas · kw: palabras para el buscador
+// =====================================================================
+const GUIAS = [
+  // ---------------- EMPIEZA AQUÍ ----------------
+  {
+    id: 'reglas', e: '🧯', t: 'Antes de tocar nada: las 7 reglas', apps: ['todas'], q: 'todos',
+    s: 'Léelo siempre antes de recuperar cualquier cosa. Son dos minutos y evitan perder datos de verdad.',
+    pasos: [
+      P('<b>Haz una foto con el móvil</b> del mensaje de error, de la pantalla entera. Te servirá a ti y al Inspector.'),
+      P('<b>No borres nada.</b> Si hay que quitar un archivo de en medio, <b>cámbiale el nombre</b> (por ejemplo, añade <code> - DAÑADA</code> al final). Así siempre se puede volver atrás.') +
+        exp('Carpeta de datos', [['🗄️', ren('PARTE DIARIO.db', 'PARTE DIARIO - DAÑADA.db'), '', 'sel']], 'Renombrar en vez de borrar'),
+      P('<b>Cierra la aplicación con SALIR</b> antes de copiar, mover o renombrar archivos de su carpeta de datos. Al salir se guarda todo y se hace una copia.') +
+        dlg('OBJETOS PERDIDOS', '¿Salir de la aplicación?\n\nSe guarda todo y se hace una copia de seguridad antes de cerrar.', ['Cancelar', 'Salir'], { ic: '❓', ok: 1 }),
+      P('<b>Copia la carpeta de datos tal como está</b> a un pendrive o al escritorio antes de empezar. Aunque esté mal: es tu red de seguridad.'),
+      P('<b>Activa ver las extensiones</b> de los archivos (.db, .json) antes de cambiar nombres. Mira la guía «Ver las extensiones de los archivos».'),
+      P('<b>Ve paso a paso</b> y marca cada paso aquí (toca el número). Si un paso no sale como dice la guía, para.'),
+      P('<b>Si dudas, para y avisa al Inspector.</b> Los datos están casi siempre a salvo.')
+    ],
+    ojo: [['bien', 'Tranquilidad', 'Cada aplicación guarda al instante, hace una copia de seguridad cada 10 minutos mientras se trabaja y copia su base de datos entera al cerrarse. Perder datos de verdad es muy difícil.']],
+    sig: ['extensiones', 'dondedatos', 'donde'], kw: 'reglas empezar primero importante borrar foto salir'
+  },
+  {
+    id: 'extensiones', e: '🔤', t: 'Ver las extensiones de los archivos (.db, .json)', apps: ['todas'], q: 'todos',
+    s: 'Antes de cambiar el nombre a un archivo. Si Windows esconde el final del nombre, al renombrar «PARTE DIARIO.db» puede quedar «PARTE DIARIO.db.db» y la aplicación no lo encuentra.',
+    pasos: [
+      P('Abre el <b>Explorador de archivos</b> (icono de carpeta amarilla de la barra de tareas, o <b>Windows + E</b>).') + teclas(['⊞ Windows', 'E']),
+      P('<b>Windows 11:</b> arriba, ' + R('Ver ▸ Mostrar ▸ Extensiones de nombre de archivo') + '. Queda marcado con ✓.'),
+      P('<b>Windows 10:</b> pestaña ' + R('Vista') + ' y marca la casilla <b>Extensiones de nombre de archivo</b>.'),
+      P('Ahora los archivos se ven con su final: <code>PARTE DIARIO.db</code>, <code>PARTE_DIARIO_2026.json</code>…') +
+        exp('Carpeta de datos', [['🗄️', 'PARTE DIARIO<b>.db</b>', '2,1 MB'], ['📄', 'PARTE_DIARIO_2026 - ANTES DE LA BASE DE DATOS<b>.json</b>', '890 KB'], ['📁', 'COPIAS DE SEGURIDAD', '']]),
+      P('<b>Para cambiar un nombre:</b> haz clic en el archivo, pulsa <b>F2</b> (o botón derecho ▸ <b>Cambiar nombre</b>), escribe y pulsa <b>Intro</b>.') + teclas(['F2']),
+      P('Si Windows avisa «Si cambia la extensión de un archivo, puede que este deje de funcionar», pulsa <b>Sí</b> solo si estás cambiando de verdad el final (por ejemplo, al dejar una copia con el nombre <code>.db</code> de siempre).')
+    ],
+    sig: ['reglas'], kw: 'extensiones extension nombre archivo db json renombrar cambiar nombre f2 explorador ocultas'
+  },
+  {
+    id: 'dondedatos', e: '📍', t: '¿Dónde está la carpeta de datos?', apps: DATOS, q: 'insp',
+    s: 'Necesitas abrir la carpeta de datos de una aplicación y no sabes dónde está (puede estar en el disco, en la red o en un pendrive).',
+    pasos: [
+      P('<b>Desde el portal</b> (lo más fácil): ' + R('CONFIGURAR ▸ COPIA DE SEGURIDAD') + '. La ventana muestra <b>cada aplicación con su carpeta de datos</b>. Apunta la ruta y cierra sin hacer nada.') +
+        portal({ config: true, pie: 'CONFIGURAR ▸ COPIA DE SEGURIDAD enseña las carpetas' }),
+      P('<b>Desde la aplicación:</b> ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ CARPETA DE DATOS') + '. Dice «La carpeta de datos actual es «…»». Pulsa <b>Cancelar</b> para no cambiar nada.'),
+      P('<b>Buscando en Windows:</b> en el Explorador, entra en <b>Este equipo</b> y escribe en el cuadro de búsqueda el nombre de la base de datos (por ejemplo <code>PARTE DIARIO.db</code>). La carpeta donde aparece es la carpeta de datos.'),
+      P('Recuerda: las carpetas que hay junto a <b>PORTAL DE SEGURIDAD.exe</b> («PARTE DIARIO», «LLAVERO»…) son <b>el programa</b>, no los datos.')
+    ],
+    extra: () => '<p class="nota">Nombre de la base de datos de cada aplicación:</p>' + tablaNombres(['db']),
+    sig: ['donde', 'movida'], kw: 'donde esta carpeta datos ruta encontrar buscar ubicacion'
+  },
+
+  // ---------------- NO ABRE O SE CUELGA ----------------
+  {
+    id: 'colgada', e: '🥶', t: 'La aplicación se ha quedado colgada o en blanco', apps: ['todas'], q: 'todos',
+    s: 'No responde a los clics, la ventana está en blanco o gris, o no se cierra.',
+    pasos: [
+      P('Espera 30 segundos: a veces está guardando o haciendo una copia.'),
+      P('Cierra la ventana con la <b>✕</b> de arriba a la derecha.'),
+      P('Si no se cierra, pulsa a la vez <b>Ctrl + Mayús + Esc</b>: se abre el Administrador de tareas.') + teclas(['Ctrl', 'Mayús', 'Esc']),
+      P('Busca <b>PORTAL DE SEGURIDAD</b>, selecciónalo y pulsa <b>Finalizar tarea</b>.') + tm('Se cierran el portal y sus aplicaciones'),
+      P('Vuelve a abrir <b>PORTAL DE SEGURIDAD.exe</b> y la aplicación.'),
+      P('Si sale «ABIERTO EN OTRO ORDENADOR», es normal tras cerrarla a la fuerza: pulsa <b>Abrir igualmente</b> (mira la guía de ese mensaje).'),
+      P('Comprueba lo último que se hizo (el último registro, la última llave…). Lo que no esté, vuelve a meterlo.')
+    ],
+    ojo: [['aviso', 'Si vuelve a pasar enseguida', 'Reinicia el ordenador. Si sigue, avisa al Inspector con la foto de la pantalla.']],
+    sig: ['enuso', 'apagon'], kw: 'colgada bloqueada congelada no responde blanco gris cuelga pillada finalizar tarea'
+  },
+  {
+    id: 'apagon', e: '🔌', t: 'Se fue la luz o el ordenador se apagó con la aplicación abierta', apps: ['todas'], q: 'todos',
+    s: 'Apagón, reinicio de Windows por actualizaciones, o alguien apagó el ordenador sin salir de la aplicación.',
+    pasos: [
+      P('Enciende el ordenador y abre <b>PORTAL DE SEGURIDAD.exe</b> y la aplicación.'),
+      P('Si sale <b>ABIERTO EN OTRO ORDENADOR</b> y la «última señal» es de cuando se fue la luz, es este mismo ordenador: pulsa <b>Abrir igualmente</b>.') +
+        dlg('OBJETOS PERDIDOS', 'Este libro parece ABIERTO EN OTRO ORDENADOR (desde las 09:12; última señal hace 47 minutos).\n\nSi lo abres aquí a la vez, lo que guarde uno podría borrar lo del otro. Ábrelo solo si estás seguro de que en el otro ordenador ya está cerrado (por ejemplo, si se apagó sin salir).\n\n¿Abrirlo igualmente?', ['No abrir', 'Abrir igualmente'], { ok: 1, pel: true }),
+      P('Si sale que el libro <b>está dañado</b> y ofrece <b>Recuperar</b> la versión buena más reciente, acepta (guía «El libro está dañado»).'),
+      P('Revisa lo último que se hizo antes del apagón y vuelve a meter lo que falte.')
+    ],
+    ojo: [['bien', 'Se pierde muy poco', 'Cada cambio se guarda al momento. Como mucho se pierde lo que se estaba escribiendo en ese instante.']],
+    sig: ['enuso', 'danado'], kw: 'apagon luz corte electrico apagado reinicio actualizaciones windows se apago'
+  },
+  {
+    id: 'noabre', e: '🚪', t: 'El portal no se abre', apps: ['portal'], q: 'todos',
+    s: 'Doble clic en PORTAL DE SEGURIDAD.exe y no pasa nada, sale «Windows protegió su PC» o se cierra solo.',
+    pasos: [
+      P('Mira la barra de tareas (abajo): puede que <b>ya esté abierto</b>. Haz clic en su icono 🛡️.'),
+      P('<b>«Windows protegió su PC»:</b> pulsa <b>Más información</b> y después <b>Ejecutar de todos modos</b>.') +
+        dlg('Windows protegió su PC', 'Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.\n\nMás información', ['Ejecutar de todos modos', 'No ejecutar'], { ic: '🛡️', ok: 0 }),
+      P('<b>¿Lo estás abriendo desde dentro del .zip?</b> Así no funciona: botón derecho sobre el .zip ▸ <b>Extraer todo</b>, y abre el .exe de la carpeta extraída.') +
+        exp('Descargas', [['🗜️', 'PortalSeguridad_EJECUTABLE_BD_CON_TU_CONFIGURACION.zip', 'Extraer todo…', 'sel'], ['📁', 'Portal de Seguridad', 'carpeta extraída', 'nuevo']]),
+      P('Si el antivirus lo ha bloqueado o ha quitado algún archivo, avisa a informática para que lo permita.'),
+      P('Si faltan archivos del programa (alguien borró los .dll, .pak, «locales» o «resources»), vuelve a extraer el zip <b>CON_TU_CONFIGURACION</b> <b>encima</b> de ' + PT + ' y acepta <b>Reemplazar</b>. Las carpetas de datos no se tocan.')
+    ],
+    ojo: [['aviso', 'No borres DATOS-APP', 'Es la carpeta que hay junto al .exe: recuerda dónde están los datos de cada aplicación.']],
+    sig: ['appnoabre', 'actualizar', 'config'], kw: 'portal no abre exe windows protegio smartscreen zip antivirus no arranca extraer'
+  },
+  {
+    id: 'appnoabre', e: '🧩', t: 'Una aplicación no se abre desde el portal', apps: ['portal'], q: 'todos',
+    s: 'Pulsas una aplicación en el portal y no pasa nada, o sale un error.',
+    pasos: [
+      P('Mira la barra de tareas: cada aplicación se abre <b>en su propia ventana</b>. Puede que ya esté abierta detrás.') + portal({ app: 'PARTE DIARIO', pie: 'Cada aplicación se abre en una ventana aparte' }),
+      P('Si sale «<i>Ese elemento ya no está en el portal. Pulsa F5 en el portal y vuelve a probar</i>», pulsa <b>F5</b> en el portal y vuelve a pulsar la aplicación.') + teclas(['F5']),
+      P('Si sigue sin abrir: cierra el portal y mira que en ' + PT + ', junto a <b>PORTAL DE SEGURIDAD.exe</b>, está la carpeta de la aplicación («PARTE DIARIO», «PERTENENCIAS»…). Si falta o alguien la renombró, vuelve a extraer el zip <b>CON_TU_CONFIGURACION</b> encima, aceptando <b>Reemplazar</b>.'),
+      P('Si la aplicación abre pero sale tapada, mira la guía «No puedo entrar en el portal».')
+    ],
+    sig: ['noabre', 'usuarios'], kw: 'aplicacion no abre portal boton no hace nada elemento ya no esta f5 ventana'
+  },
+  {
+    id: 'config', e: '⚙️', t: 'El portal sale vacío o «la configuración está dañada»', apps: ['portal'], q: 'insp',
+    s: '«El archivo «CONFIGURACION DEL PORTAL.js» está dañado. Se muestra la configuración inicial», o el portal sale sin tus aplicaciones, documentos ni enlaces.',
+    pasos: [
+      P('Pulsa <b>CONFIGURAR</b> (pide la contraseña) y después ' + B('COPIAS') + '.') + portal({ config: true, aviso: 'El archivo «CONFIGURACION DEL PORTAL.js» está dañado. Pulsa CONFIGURAR ▸ COPIAS…' }),
+      P('Elige la copia más reciente de antes del problema (se hace una cada vez que alguien pulsa GUARDAR en CONFIGURAR) y cárgala.') +
+        listaIl('COPIAS', 'Elige la configuración que quieres recuperar:', ['CONFIGURACION 2026-12-03 09.40.12.js', 'CONFIGURACION 2026-12-01 18.02.55.js', 'CONFIGURACION 2026-11-28 11.15.30.js'], 0, ['Cancelar', 'Cargar'], 1),
+      P('Pulsa ' + B('GUARDAR') + '.'),
+      P('<b>Si no puedes entrar en CONFIGURAR</b>, a mano: cierra el portal y abre su carpeta: ' + PT + '. Cambia el nombre de <code>CONFIGURACION DEL PORTAL.js</code>, copia la más reciente de <code>COPIAS DE LA CONFIGURACION</code> y ponle ese nombre:') +
+        exp('Portal de Seguridad', [['📜', ren('CONFIGURACION DEL PORTAL.js', 'CONFIGURACION DEL PORTAL - DAÑADA.js'), '', 'no'], ['📜', ren('CONFIGURACION 2026-12-03 09.40.12.js', 'CONFIGURACION DEL PORTAL.js'), 'copiada de COPIAS DE LA CONFIGURACION', 'nuevo']]),
+      P('Abre el portal.')
+    ],
+    ojo: [['bien', 'Los datos no se tocan', 'La configuración es solo la portada del portal (aplicaciones, documentos, enlaces, avisos). Los datos de cada aplicación están en sus carpetas.']],
+    sig: ['noabre', 'cfgcambiada'], kw: 'configuracion dañada portal vacio sin aplicaciones copias configuracion js'
+  },
+  {
+    id: 'html', e: '🌐', t: 'Alguien abrió la aplicación en Chrome o Edge', apps: DATOS, q: 'todos',
+    s: 'Se abrió el archivo .html de una aplicación en el navegador y no encuentra los datos, o pide la carpeta.',
+    pasos: [
+      P('Cierra esa pestaña del navegador.'),
+      P('Trabaja <b>siempre desde PORTAL DE SEGURIDAD.exe</b>. Desde que los datos están en base de datos (.db), la versión de navegador no los lee.'),
+      P('No elijas la carpeta de datos desde el navegador, ni crees un libro nuevo ahí.'),
+      P('Si hiciera falta de verdad la versión de navegador, se usa una COPIA COMPLETA (ZIP) o la copia espejo en otra carpeta. Pregunta al Inspector.')
+    ],
+    ojo: [['mal', 'Nunca a la vez', 'No abras la misma aplicación a la vez en el programa y en el navegador.']],
+    sig: ['enuso', 'libronuevo'], kw: 'chrome edge navegador html version pagina'
+  },
+
+  // ---------------- MENSAJES EN PANTALLA ----------------
+  {
+    id: 'enuso', e: '👥', t: '«Este libro parece ABIERTO EN OTRO ORDENADOR»', apps: ['todas'], q: 'todos',
+    s: 'Sale ese aviso con la hora y «última señal hace … minutos», y los botones «No abrir» y «Abrir igualmente».',
+    pasos: [
+      P('Mira si la misma aplicación está abierta <b>en otro ordenador</b> o en <b>otra ventana</b> de este (también en Chrome o Edge).') +
+        dlg('OBJETOS PERDIDOS', 'Este libro parece ABIERTO EN OTRO ORDENADOR (desde las 09:12; última señal hace 2 minutos).\n\n¿Abrirlo igualmente?', ['No abrir', 'Abrir igualmente'], { pel: true }),
+      P('<b>Si está abierta en otro sitio:</b> pulsa <b>No abrir</b>, ve a ese ordenador y ciérrala con <b>SALIR</b>. Después ábrela aquí.'),
+      P('<b>Si no está abierta en ningún sitio</b> (el ordenador se apagó, se fue la luz o se cerró a la fuerza): pulsa <b>Abrir igualmente</b>.'),
+      P('Si «última señal hace» dice muchos minutos u horas, casi seguro que es una sesión que se quedó colgada: ábrela igualmente.')
+    ],
+    ojo: [['mal', 'Nunca trabajes en dos sitios a la vez', 'Si la misma aplicación está abierta en dos ordenadores, lo que guarde uno puede borrar lo del otro.']],
+    sig: ['colgada', 'conflicto'], kw: 'abierto otro ordenador en uso abrir igualmente no abrir dos sitios ultima señal'
+  },
+  {
+    id: 'singuardar', e: '💾', t: 'Arriba pone «SIN GUARDAR» (pendrive quitado o red caída)', apps: ['todas'], q: 'todos',
+    s: 'Aparece <b>SIN GUARDAR</b> en la barra de arriba, o un aviso de que no se puede leer ni escribir en la unidad de la carpeta de datos.',
+    pasos: [
+      P('<b>No cierres la aplicación.</b>') + appBar('PARTE DIARIO', 'REGISTRO', { estado: 'SIN GUARDAR', pie: 'El aviso rojo de arriba' }),
+      P('Vuelve a poner el pendrive (en el mismo puerto si puedes) o espera a que vuelva la red.'),
+      P('En unos segundos se guarda sola. Si no, pulsa ' + B('GUARDAR') + ' arriba a la derecha.') + appBar('PARTE DIARIO', 'REGISTRO', { marcaGuardar: true }),
+      P('Si no hay manera: <b>apunta en papel</b> lo que hayas hecho desde el último guardado, cierra con la <b>✕</b> y elige <b>Cerrar sin guardar</b>.'),
+      P('Cuando vuelva el pendrive o la red, abre la aplicación y vuelve a meter lo que apuntaste.')
+    ],
+    ojo: [['aviso', 'Si el pendrive aparece con otra letra (E:, F:…)', 'Al abrir, la aplicación te pedirá buscar la carpeta: sigue la guía «La carpeta de datos ya no está en su sitio».']],
+    sig: ['noguardar', 'movida', 'ocupada'], kw: 'sin guardar pendrive usb red caida unidad no se puede leer escribir'
+  },
+  {
+    id: 'noguardar', e: '🚨', t: '«¡ATENCIÓN! No se ha podido guardar»', apps: DATOS, q: 'todos',
+    s: '«¡ATENCIÓN! No se ha podido guardar: … Por si acaso, se ha guardado una copia en «…». No cierres la aplicación: se vuelve a intentar sola cada pocos segundos.»',
+    pasos: [
+      P('<b>No cierres la aplicación.</b> Lee el motivo: dice qué pasa (unidad desconectada, disco lleno, sin permiso…).') +
+        dlg('PARTE DIARIO', '¡ATENCIÓN! No se ha podido guardar: no se puede leer ni escribir en la unidad de la carpeta de datos (¿pendrive quitado o red caída?).\nPor si acaso, se ha guardado una copia en «…».\n\nNo cierres la aplicación: se vuelve a intentar sola cada pocos segundos.', ['Aceptar'], { ok: 0 }),
+      P('Arregla la causa: vuelve a poner el pendrive, espera a la red o libera espacio (guía «Ocupada, sin permiso o disco lleno»).'),
+      P('Cuando se arregle, abajo sale «<b>Guardado de nuevo correctamente</b>». Ya está.'),
+      P('Si no hay manera y hay que cerrar: lo que tenías está en una <b>COPIA DE EMERGENCIA</b>. El Inspector la recupera con ' + R('RESTAURAR COPIA') + ' (sale en la lista con ese nombre).')
+    ],
+    sig: ['singuardar', 'ocupada', 'restaurar'], kw: 'no se ha podido guardar atencion emergencia copia de emergencia error guardar'
+  },
+  {
+    id: 'conflicto', e: '⚔️', t: '«Mientras tenías abierto el libro, otro ordenador… lo ha modificado»', apps: DATOS, q: 'todos',
+    s: '«¡ATENCIÓN! Mientras tenías abierto el libro, otro ordenador o programa ha modificado el libro en la carpeta. Para no borrar lo que hizo el otro, NO se ha guardado encima.»',
+    pasos: [
+      P('No pasa nada grave: la aplicación ha protegido el trabajo de los dos. <b>Lo tuyo se ha guardado aparte.</b>') +
+        dlg('OBJETOS PERDIDOS', '¡ATENCIÓN! Mientras tenías abierto el libro, otro ordenador o programa ha modificado el libro en la carpeta.\n\nPara no borrar lo que hizo el otro, NO se ha guardado encima.\nLo que has hecho tú se ha guardado aparte en «…».\n\nCierra la aplicación y vuelve a abrirla. Avisa al Inspector para juntar los cambios.', ['Aceptar'], { ok: 0 }),
+      P('<b>Apunta en papel</b> lo que has hecho desde que abriste la aplicación (registros nuevos, cambios).'),
+      P('Cierra la aplicación y vuelve a abrirla: ahora ves lo que hizo el otro.'),
+      P('Vuelve a meter lo tuyo que falte.'),
+      P('Busca la causa: la aplicación abierta en otro ordenador, una carpeta sincronizada (OneDrive) o alguien que tocó la base de datos con otro programa. Ciérralo.')
+    ],
+    ojo: [['mal', 'No restaures la copia «GUARDADA APARTE POR CONFLICTO» sin más', 'Borraría lo que hizo el otro. El Inspector la usa solo para consultar qué faltaba.']],
+    sig: ['enuso', 'restaurar'], kw: 'conflicto otro ordenador modificado guardada aparte juntar cambios onedrive'
+  },
+  {
+    id: 'desaparecer', e: '🛑', t: '«Iban a desaparecer de golpe… registros»', apps: DATOS, q: 'todos',
+    s: '«¡ATENCIÓN! Iban a desaparecer de golpe … sin que nadie los haya eliminado. Para no perder información, NO se ha guardado.»',
+    pasos: [
+      P('Es una <b>protección</b>: la aplicación ha visto que iban a perderse muchos datos de golpe y no ha guardado. El libro de la carpeta sigue como estaba.'),
+      P('Cierra la aplicación y vuelve a abrirla.'),
+      P('Comprueba que están los registros. Si están, sigue trabajando.'),
+      P('Si vuelve a pasar, <b>avisa al Inspector</b>. El estado de ese momento queda guardado como «GUARDADA APARTE PARA REVISAR» por si hace falta.')
+    ],
+    sig: ['restaurar'], kw: 'desaparecer de golpe registros proteccion revisar no se ha guardado'
+  },
+  {
+    id: 'movida', e: '📂', t: 'La carpeta de datos ya no está en su sitio', apps: DATOS, q: 'todos',
+    s: 'Sale «Carpeta de datos: …» con un botón (ABRIR EL REGISTRO, ABRIR EL PARTE DIARIO, ABRIR LAS REVISIONES, ABRIR EL LLAVERO) y luego «La carpeta … ya no está en …: búscala y elígela».',
+    pasos: [
+      P('Pasa cuando el pendrive tiene otra letra, la carpeta se ha movido o renombrado, o se ha cambiado de ordenador.'),
+      P('Pulsa el botón que sale.') + ini('OBJETOS PERDIDOS', 'Carpeta de datos: <b>DATOS OBJETOS</b>', ['ABRIR EL REGISTRO'], 0),
+      P('En la ventana, busca la carpeta en su sitio nuevo. Es la que tiene dentro la base de datos de esa aplicación y la carpeta <code>COPIAS DE SEGURIDAD</code>.') +
+        exp('Este equipo › USB (E:) › SEGURIDAD', [['📁', '<b>DATOS OBJETOS</b>', 'la carpeta de datos', 'sel'], ['📁', 'DATOS PARTE DIARIO', ''], ['📁', 'Fotos viejas', '']], 'Selecciona la carpeta (no entres a elegir el .db)'),
+      P('Pulsa <b>Seleccionar carpeta</b>.'),
+      P('Se abre todo como estaba. Las demás aplicaciones cuyas carpetas se movieron con ella las encontrarán solas.')
+    ],
+    extra: () => '<p class="nota">Base de datos y botón de cada aplicación:</p>' + tablaNombres(['db', 'abrir']),
+    ojo: [['aviso', 'No elijas la carpeta del programa', 'Las carpetas que hay junto a PORTAL DE SEGURIDAD.exe («PARTE DIARIO», «LLAVERO»…) son el programa, no los datos.']],
+    sig: ['norecuerda', 'dondedatos'], kw: 'carpeta movida otra letra pendrive renombrada no esta buscala eligela cambio de sitio'
+  },
+  {
+    id: 'norecuerda', e: '🧠', t: 'La aplicación no recuerda su carpeta de datos', apps: DATOS, q: 'insp',
+    s: '«El navegador no recuerda la carpeta de datos» o «No se encuentra el registro en la carpeta de datos», con «Avisa al Inspector: solo él puede volver a elegir la carpeta de datos».',
+    pasos: [
+      P('Pasa si se ha borrado la carpeta <code>DATOS-APP</code> (en ' + PT + '), en un ordenador nuevo, o tras «EMPEZAR DE CERO EN ESTE ORDENADOR». <b>Los datos no se han perdido.</b>') +
+        ini('PERTENENCIAS', '<b>El navegador no recuerda la carpeta de datos del registro.</b>\nAvisa al Inspector: solo él puede volver a elegir la carpeta de datos.', ['VOLVER A INTENTARLO', 'Elegir la carpeta de datos (Inspector)…'], 1),
+      P('Primero prueba ' + B('VOLVER A INTENTARLO') + '. Si el pendrive o la red no estaban, conéctalos antes.'),
+      P('Si sigue igual, pulsa ' + B('Elegir la carpeta de datos (Inspector)…') + ' y escribe la <b>contraseña del Inspector de esa aplicación</b>.'),
+      P('Elige la carpeta de datos de siempre: ' + DT('$') + ' (guía «¿Dónde está la carpeta de datos?»).'),
+      P('Comprueba que salen los últimos registros. Haz lo mismo en cada aplicación que lo pida.')
+    ],
+    ojo: [['aviso', 'Parte diario en un ordenador nuevo', 'La primera vez en un ordenador, el Parte diario pide además una contraseña de instalación. Esa solo la sabe el Inspector: llámale.'],
+      ['mal', 'No crees un libro nuevo', 'Si la pantalla ofrece «Crear un libro nuevo y vacío», has elegido una carpeta equivocada. Vuelve atrás y busca la buena.']],
+    sig: ['movida', 'dondedatos', 'otropc'], kw: 'no recuerda carpeta datos avisa inspector datos-app ordenador nuevo instalacion'
+  },
+  {
+    id: 'danado', e: '🩹', t: 'El libro está dañado o «no cuadra su huella de control»', apps: DATOS, q: 'todos',
+    s: '«está dañado y no se puede leer», «está incompleto o se ha modificado fuera de la aplicación (no cuadra su huella de control)» o «No se ha podido abrir el registro».',
+    pasos: [
+      P('Normalmente la aplicación ofrece sola recuperar la <b>versión buena más reciente</b>, con su fecha y su número de registros.') +
+        dlg('OBJETOS PERDIDOS', 'El archivo «OBJETOS PERDIDOS 2026.json» está incompleto o se ha modificado fuera de la aplicación.\n\nLa versión buena más reciente es:\nOBJETOS PERDIDOS 2026 - ANTERIOR.json\n(guardada el 03/12/2026 10:14, 312 registros).\n\n¿Recuperarla? El archivo dañado no se borra.', ['Cancelar', 'Recuperar'], { ok: 1 }),
+      P('Pulsa <b>Recuperar</b>. El dañado queda guardado aparte como <code>(DEFECTUOSO fecha)</code>.'),
+      P('Revisa lo último: puede faltar lo hecho en los minutos de antes del fallo. Vuelve a meterlo.'),
+      P('Si <b>no ofrece recuperar</b> y solo sale «No se ha podido abrir el registro»: pulsa ' + B('Volver a intentarlo') + ' una vez. Si sigue, ve a «La base de datos (.db) está dañada».')
+    ],
+    sig: ['bd', 'restaurar'], kw: 'dañado danado huella control incompleto no se puede leer corrupto corrupta defectuoso recuperar'
+  },
+  {
+    id: 'bd', e: '🗄️', t: 'La base de datos (.db) está dañada o da errores', apps: DATOS, q: 'insp',
+    s: 'La aplicación no abre y sale un error que empieza por «base de datos: …», o la guía anterior no lo ha arreglado.',
+    pasos: [
+      P('<b>Cierra la aplicación</b> y el portal.'),
+      P('Abre la carpeta de datos de la aplicación (' + DT('$') + ') y <b>cópiala entera</b> al escritorio o a un pendrive, tal como está.'),
+      P('En la carpeta de datos, <b>cambia el nombre</b> de la base de datos. Si hay archivos con el mismo nombre terminados en <code>-journal</code>, <code>-wal</code> o <code>-shm</code>, renómbralos igual.') +
+        exp('DATOS PARTE DIARIO', [['🗄️', ren('PARTE DIARIO.db', 'PARTE DIARIO - DAÑADA.db'), '2,1 MB', 'no'], ['📄', ren('PARTE DIARIO.db-journal', 'PARTE DIARIO - DAÑADA.db-journal'), '', 'no'], ['📁', 'COPIAS DE SEGURIDAD', '']]),
+      P('Entra en ' + R('COPIAS DE SEGURIDAD ▸ BASE DE DATOS') + '. Hay hasta 10 copias con la fecha y hora en el nombre (se hacen al cerrar la aplicación). <b>Copia la más reciente.</b>') +
+        exp('DATOS PARTE DIARIO › COPIAS DE SEGURIDAD › BASE DE DATOS', [['🗄️', 'PARTE DIARIO 2026-12-03 101500.db', 'hoy 10:15', 'sel'], ['🗄️', 'PARTE DIARIO 2026-12-02 220311.db', 'ayer 22:03'], ['🗄️', 'PARTE DIARIO 2026-12-02 141022.db', 'ayer 14:10']], 'La de arriba es la más reciente'),
+      P('Pégala en la carpeta de datos y cámbiale el nombre al de siempre:') +
+        exp('DATOS PARTE DIARIO', [['🗄️', ren('PARTE DIARIO 2026-12-03 101500.db', 'PARTE DIARIO.db'), '', 'nuevo'], ['🗄️', 'PARTE DIARIO - DAÑADA.db', '']]),
+      P('Abre la aplicación. Debería abrir con los datos de la última vez que se cerró bien.'),
+      P('Para recuperar lo hecho <b>después</b> de esa copia: ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ RESTAURAR COPIA') + ' y elige la copia más reciente (se hacen cada 10 minutos). Guía «Volver a una copia de seguridad».'),
+      P('Si la copia más reciente tampoco abre, repite con la anterior.')
+    ],
+    extra: () => '<p class="nota">Nombre de la base de datos de cada aplicación:</p>' + tablaNombres(['db']),
+    ojo: [['aviso', 'Si no hay ninguna copia .db que funcione', 'Ve a «Se ha perdido la carpeta de datos»: se puede reconstruir desde las copias .json.'],
+      ['aviso', 'Si sale «la base de datos está ocupada por otro programa»', 'No está dañada: hay otro programa usándola. Guía «Ocupada, sin permiso o disco lleno».']],
+    sig: ['restaurar', 'perdida', 'ocupada', 'extensiones'], kw: 'base de datos db sqlite dañada corrupta error no abre journal wal'
+  },
+  {
+    id: 'ocupada', e: '⛔', t: 'Ocupada por otro programa, sin permiso o disco lleno', apps: ['todas'], q: 'todos',
+    s: '«la base de datos está ocupada por otro programa», «Sin permiso» o «Disco lleno».',
+    pasos: [
+      P('<b>Ocupada por otro programa:</b> cierra <b>DB Browser for SQLite</b> si está abierto, y cualquier otra ventana de la misma aplicación (también la de Chrome o Edge). Vuelve a intentarlo.'),
+      P('Si sigue ocupada, reinicia el ordenador.'),
+      P('<b>Sin permiso:</b> la carpeta puede ser de solo lectura, estar en una red sin permiso de escritura o en OneDrive pausado. Prueba a guardar un archivo cualquiera en esa carpeta: si no deja, es cosa de Windows o de la red (avisa a informática).'),
+      P('<b>Disco lleno:</b> libera espacio (vacía la papelera, borra descargas que no hagan falta). No borres nada de las carpetas de datos.')
+    ],
+    sig: ['singuardar', 'noguardar'], kw: 'ocupada otro programa db browser sin permiso solo lectura disco lleno espacio onedrive'
+  },
+  {
+    id: 'inactividad', e: '⏱️', t: '«Se ha vuelto al modo normal… sin usarse en Modo INSPECTOR»', apps: DATOS, q: 'todos',
+    s: '«Se ha vuelto al modo normal (y se ha guardado) porque la aplicación llevaba 10 minutos sin usarse en Modo INSPECTOR.»',
+    pasos: [
+      P('<b>No es un error.</b> Por seguridad, el Modo Inspector se cierra solo tras 10 minutos sin tocar la aplicación. Todo está guardado.'),
+      P('Para seguir, vuelve a ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR') + '.') + appBar('PERTENENCIAS', 'CONTROL', { marcaTab: true, cuerpo: bt('ACTIVAR MODO INSPECTOR', 'pri', true) }),
+      P('En el portal pasa algo parecido: con los usuarios activados, la sesión se cierra tras 30 minutos sin uso. Vuelve a entrar con tu usuario.')
+    ],
+    sig: ['usuarios'], kw: 'inactividad modo normal inspector se cierra solo sesion caducada minutos'
+  },
+
+  // ---------------- RECUPERAR DATOS ----------------
+  {
+    id: 'restaurar', e: '⏪', t: 'Volver a una copia de seguridad (registros borrados o estropeados)', apps: DATOS, q: 'insp',
+    s: 'Alguien ha borrado o cambiado registros por error, faltan datos de hoy, o quieres volver a cómo estaba a una hora concreta.',
+    pasos: [
+      P('En Revisión de pulsadores, mira antes arriba que está elegido el <b>SERVICIO</b> correcto (URG, UHSM…).'),
+      P('Ve a ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR') + ' (contraseña del Inspector de esa aplicación).'),
+      P('Pulsa ' + B('RESTAURAR COPIA') + '. En Objetos perdidos y Pertenencias está en el apartado <b>Años y copias</b>.') +
+        appBar('OBJETOS PERDIDOS', 'CONTROL', { cuerpo: '<div class="app-sec">AÑOS Y COPIAS</div>' + bt('ABRIR 2025') + bt('PREPARAR NUEVO AÑO') + bt('RESTAURAR COPIA', 'pri', true) }),
+      P('Elige la copia por <b>fecha y hora</b>: la última de antes del error. Debajo se ve cuántos registros tiene, para compararla con los de ahora.') +
+        listaIl('RESTAURAR COPIA', 'Elige la copia (por fecha y hora). Se recuperan sus REGISTROS; la configuración no cambia. Antes se guarda otra copia del estado actual.',
+          ['2026-12-03 10.15.00 · 312 registros', '2026-12-03 10.05.00 · 311 registros', '2026-12-03 09.40.00 · 309 registros', 'VERSIÓN ANTERIOR (la última buena…)'], 1, ['Cancelar', 'Restaurar'], 1),
+      P('<b>VERSIÓN ANTERIOR</b> es la última buena antes del último guardado: sirve para deshacer un error de hace un momento.'),
+      P('Confirma. <b>Antes de restaurar, la aplicación guarda una copia del estado actual</b>: si te equivocas, se puede volver (guía «He restaurado la copia equivocada»).'),
+      P('Revisa que está bien y vuelve a meter lo que se hiciera después de la hora de esa copia.')
+    ],
+    ojo: [['bien', 'Qué recupera', 'Los registros del año abierto. La configuración (listas, contraseñas, ajustes) no cambia.'],
+      ['aviso', 'Otras copias de la lista', 'COPIA DE EMERGENCIA (cuando no se pudo guardar), GUARDADA APARTE POR CONFLICTO y GUARDADA APARTE PARA REVISAR. Úsalas solo si sabes por qué están ahí.']],
+    sig: ['equivocada', 'bd', 'servicio'], kw: 'restaurar copia volver atras deshacer borrado por error faltan registros anterior'
+  },
+  {
+    id: 'equivocada', e: '↩️', t: 'He restaurado la copia equivocada', apps: DATOS, q: 'insp',
+    s: 'Después de RESTAURAR COPIA faltan cosas que sí estaban, o has elegido una fecha que no era.',
+    pasos: [
+      P('Tranquilo: <b>justo antes de restaurar, la aplicación guardó una copia de cómo estaba todo</b>.'),
+      P('Vuelve a ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ RESTAURAR COPIA') + '.'),
+      P('Elige la copia con la hora <b>de cuando restauraste</b> (la más reciente de la lista, hecha un momento antes de restaurar). Mira que el número de registros es el de antes.'),
+      P('Restaura. Vuelves a estar como antes del error. Ahora elige con calma la copia buena si hacía falta otra.')
+    ],
+    sig: ['restaurar'], kw: 'restaurado copia equivocada error deshacer restauracion volver'
+  },
+  {
+    id: 'perdida', e: '🆘', t: 'Se ha perdido la carpeta de datos entera', apps: DATOS, q: 'insp',
+    s: 'La carpeta se ha borrado, el disco se ha roto o se ha perdido el pendrive.',
+    pasos: [
+      P('Búscala en este orden:') + flujo([['🗑️', 'Papelera de reciclaje', 'Botón derecho ▸ Restaurar'], ['🪞', 'Copia espejo', '«APLICACIÓN - COPIA ESPEJO» en otro pendrive o en la red'], ['🗜️', 'COPIA COMPLETA (ZIP)', '«… COPIA COMPLETA fecha.zip»'], ['🧳', 'Copia de todo el portal', '«COPIA PORTAL fecha hora»'], ['📞', 'Avisa al Inspector', '']]),
+      P('<b>Papelera de reciclaje:</b> si está, botón derecho ▸ <b>Restaurar</b>, y listo.'),
+      P('<b>Copia espejo:</b> si estaba activada, en el pendrive o la carpeta de red de la copia espejo hay una carpeta como <code>OBJETOS PERDIDOS - COPIA ESPEJO</code>. <b>Cópiala</b> a una carpeta nueva y sigue en el paso 7 con esa copia.'),
+      P('<b>Copia completa (ZIP):</b> busca el último <code>… COPIA COMPLETA fecha.zip</code>. Botón derecho ▸ <b>Extraer todo</b> en una carpeta nueva y vacía. Sigue en el paso 7.'),
+      P('<b>Copia de todo el portal:</b> si hay una carpeta <code>COPIA PORTAL fecha hora</code> (en un pendrive o disco), dentro está la carpeta de datos de cada aplicación. Copia la de esta aplicación a su sitio. Para restaurar el portal entero, avisa al Inspector.'),
+      P('Si no hay nada de lo anterior, avisa al Inspector antes de seguir.'),
+      P('Con la carpeta recuperada: ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ CARPETA DE DATOS') + ' (en Objetos perdidos y Pertenencias, dentro de <b>MÁS OPCIONES</b>) y elígela. Si la aplicación pide la carpeta nada más abrirse, elígela ahí.'),
+      P('Si la carpeta solo tiene archivos <b>.json</b> (espejo o ZIP), la aplicación los pasa sola a una base de datos nueva al abrirla. Los .json se quedan como <code>… - ANTES DE LA BASE DE DATOS.json</code>.'),
+      P('Comprueba los datos y vuelve a meter lo que falte desde la fecha de la copia.')
+    ],
+    extra: () => '<p class="nota">Si solo tienes copias sueltas .json de <code>COPIAS DE SEGURIDAD</code>: copia la más reciente de cada año a una carpeta vacía y quítale « - fecha» del nombre, para que quede como el libro:</p>' + tablaNombres(['copia', 'libro']),
+    ojo: [['mal', 'No elijas una carpeta vacía', 'Si la aplicación ofrece «Crear un libro nuevo y vacío», la carpeta no es la buena: vuelve atrás.']],
+    sig: ['bd', 'copiaya', 'dondedatos'], kw: 'perdida borrada carpeta disco roto pendrive perdido espejo zip copia completa reconstruir papelera'
+  },
+  {
+    id: 'libronuevo', e: '📭', t: 'Sale todo vacío (se creó un libro nuevo por error)', apps: DATOS, q: 'insp',
+    s: 'La aplicación abre pero sin ningún registro, como recién estrenada. Alguien eligió otra carpeta y pulsó «Crear un libro nuevo y vacío».',
+    pasos: [
+      P('<b>Los datos de verdad siguen en su carpeta</b>: la aplicación solo está mirando otra.') +
+        ini('OBJETOS PERDIDOS', 'La carpeta <b>Documentos</b> todavía no tiene ningún libro de la aplicación.', ['Importar un libro .ods…', 'Crear un libro nuevo y vacío del año', 'Elegir otra carpeta…'], 2, 'Aquí había que pulsar «Elegir otra carpeta…»'),
+      P('Antes, mira que no es otro <b>año</b>: arriba sale el año abierto (guía «No salen los registros del año pasado»).'),
+      P('Ve a ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ CARPETA DE DATOS') + ' y elige la carpeta buena: ' + DT('$') + '.'),
+      P('Comprueba que vuelven a salir los registros.'),
+      P('En la carpeta equivocada queda un .db casi vacío. Puedes dejarlo o cambiarle el nombre; no molesta.')
+    ],
+    sig: ['dondedatos', 'aniopasado'], kw: 'vacio todo vacio libro nuevo creado por error sin registros otra carpeta'
+  },
+  {
+    id: 'fotos', e: '🖼️', t: 'Faltan fotos o imágenes', apps: ['pe', 'op', 'pd'], q: 'insp',
+    s: 'Los registros están, pero las fotos o imágenes no se ven o salen rotas.',
+    pasos: [
+      P('Las fotos están en la <b>carpeta de datos</b> (' + DT('$') + '), en su carpeta de fotos o imágenes del año (no dentro del .db).'),
+      P('Si alguien movió o borró esa carpeta: búscala en la <b>Papelera</b> y restáurala.'),
+      P('Si no está: la <b>COPIA COMPLETA (ZIP)</b> y la <b>COPIA PORTAL</b> llevan las fotos. Copia la carpeta de fotos de ahí a la carpeta de datos.'),
+      P('Después, en la aplicación: ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR') + ' ▸ sección <b>FOTOS</b> (en Pertenencias, <b>IMÁGENES</b>) ▸ ' + B('REVISAR IMÁGENES') + '. Busca enlaces rotos y fotos sueltas, y lo arregla.') +
+        appBar('OBJETOS PERDIDOS', 'CONTROL', { cuerpo: '<div class="app-sec">▾ FOTOS: carpeta de imágenes, revisar y borrar</div>' + bt('REVISAR IMÁGENES', 'pri', true) + bt('BORRAR FOTOS', 'pel') })
+    ],
+    ojo: [['aviso', 'Pertenencias', 'Sus imágenes están cifradas: solo se ven dentro de la aplicación. No les cambies el nombre ni las abras con otros programas.'],
+      ['mal', 'BORRAR FOTOS no es para esto', 'Borra las fotos de los objetos ya entregados. No lo pulses para arreglar nada.']],
+    sig: ['perdida'], kw: 'fotos imagenes faltan no se ven rotas revisar imagenes carpeta fotos'
+  },
+  {
+    id: 'aniopasado', e: '📅', t: 'No salen los registros del año pasado (o ha cambiado el año)', apps: DATOS, q: 'insp',
+    s: 'Ha empezado el año y faltan los registros de antes, o necesitas consultar otro año.',
+    pasos: [
+      P('Cada año es un libro distinto (dentro del mismo .db). No se han perdido: hay que <b>abrir ese año</b>. El Llavero no tiene años.'),
+      P('<b>Objetos perdidos y Pertenencias:</b> ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR') + ' ▸ <b>Años y copias</b> ▸ ' + B('ABRIR 2025') + ' (sale un botón por cada año).') +
+        appBar('PERTENENCIAS', 'CONTROL', { cuerpo: '<div class="app-sec">AÑOS Y COPIAS</div><small style="color:#5d6878">Años en la carpeta: 2025 · <b>2026 (abierto)</b></small><br>' + bt('ABRIR 2025', '', true) + bt('PREPARAR NUEVO AÑO') + bt('RESTAURAR COPIA') }),
+      P('<b>Parte diario y Revisión de pulsadores:</b> ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ ABRIR OTRO AÑO') + '.'),
+      P('<b>Año nuevo sin libro:</b> en noviembre y diciembre, ' + B('PREPARAR NUEVO AÑO') + ' crea el del año siguiente con las mismas listas, ajustes y contraseñas.')
+    ],
+    sig: ['libronuevo'], kw: 'año pasado anterior nuevo año abrir otro año preparar nuevo año enero cambio de año'
+  },
+  {
+    id: 'servicio', e: '🔔', t: 'Revisión de pulsadores: no salen las revisiones', apps: ['rp'], q: 'todos',
+    s: 'Se abre la aplicación pero no aparecen las revisiones o los pulsadores de siempre.',
+    pasos: [
+      P('Mira arriba qué <b>SERVICIO</b> está elegido (URG, UHSM…).'),
+      P('Pulsa ' + B('SERVICIO') + ' y elige el correcto. Cada servicio tiene sus pulsadores, revisiones, PDF y copias.') +
+        '<div class="il"><div class="app-h"><b>REVISIÓN DE PULSADORES</b><span class="bt resalta">SERVICIO: URG ▾</span>' + MANO + '</div><div class="app-c"><div class="lst"><div class="sel">URG · Urgencias</div><div>UHSM · Salud Mental</div></div></div></div>',
+      P('Si tampoco están en ningún servicio, mira «La aplicación no recuerda su carpeta de datos» o «Volver a una copia de seguridad».')
+    ],
+    sig: ['norecuerda', 'restaurar'], kw: 'pulsadores servicio urg uhsm no salen revisiones vacio'
+  },
+
+  // ---------------- CONTRASEÑAS Y USUARIOS ----------------
+  {
+    id: 'usuarios', e: '👤', t: 'No puedo entrar en el portal (usuario o contraseña)', apps: ['portal'], q: 'insp',
+    s: 'El portal pide usuario y contraseña y no deja entrar, dice que el usuario está bloqueado, o las aplicaciones salen tapadas.',
+    pasos: [
+      P('<b>Tras 5 intentos fallidos</b> el usuario se bloquea <b>5 minutos</b>. Espera y prueba con calma (mira las mayúsculas y el idioma del teclado).'),
+      P('<b>Contraseña olvidada:</b> un compañero con papel INSPECTOR entra con su usuario, pulsa ' + B('USUARIOS') + ' ▸ <b>Nueva contraseña</b> y te da una temporal. Al entrar, pones la tuya.') + portal({ usuarios: true, pie: 'El botón USUARIOS sale a quien tiene papel INSPECTOR' }),
+      P('<b>Sesión caducada:</b> tras 30 minutos sin uso se cierra sola. Vuelve a entrar con tu usuario.'),
+      P('<b>Aplicaciones tapadas:</b> pasa cuando no hay sesión abierta en el portal. Entra en el portal con tu usuario y se destapan.'),
+      P('Si nadie con papel INSPECTOR puede entrar, avisa al Inspector.')
+    ],
+    sig: ['sinconfigurar', 'insp'], kw: 'usuario contraseña bloqueado intentos olvidada sesion caducada tapadas portal entrar login'
+  },
+  {
+    id: 'insp', e: '🔐', t: 'Nadie recuerda la contraseña del Inspector de una aplicación', apps: DATOS, q: 'resp',
+    s: 'Hace falta el Modo Inspector (RESTAURAR COPIA, CARPETA DE DATOS…) y nadie sabe la contraseña.',
+    pasos: [
+      P('Prueba con calma: mira las mayúsculas y que el teclado no esté en otro idioma.'),
+      P('Mientras tanto, se puede seguir trabajando en modo normal: registrar, consultar e imprimir no necesitan la contraseña.'),
+      P('<b>Avisa al Inspector.</b> Tiene la forma de recuperar el acceso sin perder nada.')
+    ],
+    ojo: [['mal', 'No intentes saltártela', 'No borres archivos ni cambies la carpeta de datos para «empezar de cero»: se perderían las contraseñas, las listas y los ajustes.']],
+    sig: ['usuarios'], kw: 'contraseña inspector olvidada no se sabe modo inspector clave'
+  },
+  {
+    id: 'sinconfigurar', e: '🙈', t: 'No me sale CONFIGURAR ni el Modo Inspector', apps: ['portal'], q: 'todos',
+    s: 'En el portal no aparece el botón CONFIGURAR, o en las aplicaciones no deja activar el Modo Inspector.',
+    pasos: [
+      P('<b>Es lo normal con un usuario de MODO USUARIO</b>: trabaja con todas las aplicaciones, pero sin configuraciones.'),
+      P('Si hace falta configurar o recuperar algo, pide a un compañero con papel <b>INSPECTOR</b> que entre con su usuario.'),
+      P('Si crees que tu usuario debería tener papel INSPECTOR, díselo al Inspector (se cambia en ' + R('USUARIOS ▸ Cambiar papel') + ').')
+    ],
+    sig: ['usuarios'], kw: 'configurar no aparece boton modo usuario papel inspector no deja'
+  },
+
+  // ---------------- PORTAL ----------------
+  {
+    id: 'cfgcambiada', e: '🔀', t: 'Al GUARDAR en CONFIGURAR: «LA CONFIGURACIÓN HA CAMBIADO» u «OTRO PORTAL»', apps: ['portal'], q: 'insp',
+    s: '«Alguien ha guardado otra configuración del portal (desde otro ordenador o pestaña) después de abrirlo aquí… no se ha guardado» o «La configuración de esa carpeta es de otro portal».',
+    pasos: [
+      P('<b>LA CONFIGURACIÓN HA CAMBIADO:</b> otra persona guardó cambios mientras tú configurabas. No se ha guardado lo tuyo para no borrar lo suyo.'),
+      P('Apunta lo que habías cambiado, <b>cierra el portal y vuelve a abrirlo</b> (o pulsa F5): ahora ves sus cambios.'),
+      P('Repite tus cambios y pulsa ' + B('GUARDAR') + '.'),
+      P('<b>OTRO PORTAL:</b> estás en una copia del portal que no es la de siempre. No se ha guardado nada. Abre el portal de la carpeta buena.')
+    ],
+    sig: ['config'], kw: 'configuracion ha cambiado otro portal guardar configurar no se ha guardado'
+  },
+  {
+    id: 'enlaces', e: '🔗', t: 'Un documento, plano o carpeta del portal no se abre', apps: ['portal'], q: 'insp',
+    s: 'Pulsas un documento, plano o carpeta en el portal y sale un error o no pasa nada.',
+    pasos: [
+      P('Si sale «Ese elemento ya no está en el portal. Pulsa F5…», pulsa <b>F5</b> y vuelve a probar.'),
+      P('Si dice que no encuentra el archivo: lo han movido o renombrado. Búscalo en el Explorador.'),
+      P('En ' + R('CONFIGURAR') + ', edita ese elemento y pon la ruta nueva. Pulsa ' + B('GUARDAR') + '.'),
+      P('Si el portal se cambió de carpeta y los documentos estaban junto a él (ruta relativa), copia también esas subcarpetas a la carpeta nueva del portal.')
+    ],
+    sig: ['config'], kw: 'documento plano carpeta enlace no abre portal ruta movido'
+  },
+
+  // ---------------- OTROS PROBLEMAS ----------------
+  {
+    id: 'virus', e: '🦠', t: 'Archivos con nombres raros o un mensaje pidiendo dinero', apps: ['todas'], q: 'resp',
+    s: 'Los archivos tienen extensiones extrañas, no se abren, o aparece un mensaje pidiendo un pago para «recuperar los archivos».',
+    pasos: [
+      P('<b>Desconecta el ordenador de la red</b>: quita el cable de red y apaga el wifi. No lo apagues.'),
+      P('<b>No conectes</b> pendrives ni discos de copias a ese ordenador.'),
+      P('No pagues ni contestes a nada.'),
+      P('<b>Avisa a informática y al Inspector</b> enseguida.'),
+      P('Cuando el ordenador esté limpio, los datos se recuperan desde la <b>COPIA PORTAL</b> o la <b>COPIA COMPLETA</b> guardadas fuera (por eso es importante tenerlas en un pendrive que no esté siempre conectado).')
+    ],
+    sig: ['copiaya', 'perdida'], kw: 'virus ransomware rescate secuestro extensiones raras cifrados hackeo malware'
+  },
+  {
+    id: 'fecha', e: '🕰️', t: 'La fecha u hora del ordenador está mal', apps: ['todas'], q: 'todos',
+    s: 'Los registros salen con fecha u hora equivocada, o las copias tienen fechas que no cuadran.',
+    pasos: [
+      P('Botón derecho sobre la hora (abajo a la derecha) ▸ <b>Ajustar fecha y hora</b>.'),
+      P('Activa <b>Establecer la hora automáticamente</b> y la zona horaria <b>(UTC+01:00) Madrid</b>.'),
+      P('Corrige a mano la fecha de los registros que se hicieron mal.'),
+      P('Ojo al <b>RESTAURAR COPIA</b>: las copias de esos días llevan en el nombre la fecha que tenía el ordenador.')
+    ],
+    sig: ['restaurar'], kw: 'fecha hora mal reloj equivocada zona horaria'
+  },
+  {
+    id: 'pantalla', e: '🔍', t: 'Se ve muy grande, muy pequeña o a pantalla completa', apps: DATOS, q: 'todos',
+    s: 'La aplicación se ve con letra enorme o diminuta, o ocupa toda la pantalla y no se ve la barra de Windows.',
+    pasos: [
+      P('Arriba a la derecha está <b>TAMAÑO</b>: ' + B('A−') + ' hace la letra más pequeña y ' + B('A+') + ' más grande. Pulsa el número del medio (por ejemplo ' + B('100%') + ') para volver al tamaño normal.'),
+      P('Si ocupa toda la pantalla, pulsa ' + B('VENTANA') + ' (arriba) o la tecla <b>F11</b>.') + teclas(['F11'])
+    ],
+    sig: [], kw: 'grande pequeña zoom tamaño letra pantalla completa ventana f11'
+  },
+  {
+    id: 'imprimir', e: '🖨️', t: 'No imprime o no encuentro el PDF', apps: DATOS, q: 'todos',
+    s: 'Al imprimir no sale nada, o no sabes dónde se ha guardado un PDF.',
+    pasos: [
+      P('Al imprimir sale el cuadro de impresión de Windows: mira que está elegida la <b>impresora correcta</b> (no «Microsoft Print to PDF», salvo que quieras un PDF).'),
+      P('Comprueba que la impresora está encendida, con papel y sin atascos.'),
+      P('Los PDF se guardan en la <b>carpeta de datos</b> de la aplicación (' + DT('$') + '), en carpetas como <code>LISTADOS PDF</code>, <code>INFORME ESTADISTICO</code> o <code>PDF LEGIBLE</code>.'),
+      P('Desde el visor de PDF también se puede imprimir con su botón de imprimir.')
+    ],
+    sig: ['dondedatos'], kw: 'imprimir impresora no imprime pdf donde esta listados'
+  },
+
+  // ---------------- CAMBIOS Y COPIAS ----------------
+  {
+    id: 'copiaya', e: '🧳', t: 'Hacer una copia de seguridad de todo ahora', apps: ['todas'], q: 'insp',
+    s: 'Antes de un cambio, de actualizar o de mover cosas. O porque hace tiempo que no se hace.',
+    pasos: [
+      P('Conecta un pendrive o ten a mano un disco que <b>no sea</b> este ordenador.'),
+      P('En el portal: ' + R('CONFIGURAR ▸ COPIA DE SEGURIDAD') + ' ▸ <b>HACER COPIA…</b> (el ADMINISTRADOR y el INSPECTOR del portal).') +
+        dlg('COPIA DE SEGURIDAD', 'Copia de todo: la configuración del portal, los usuarios y la carpeta de datos de cada aplicación.\n\n☐ Incluir los PDF\n☐ Incluir las copias automáticas', ['Cancelar', 'HACER COPIA…'], { ic: '🧳', ok: 1 }),
+      P('Elige el pendrive. Se crea dentro <code>COPIA PORTAL fecha hora</code>.') + exp('USB (E:)', [['📁', 'COPIA PORTAL 2026-12-03 1215', 'nueva', 'nuevo']]),
+      P('Opcional, por aplicación: ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ COPIA COMPLETA (ZIP)') + ' guarda un zip con el libro del año, las fotos y los PDF.'),
+      P('Desconecta el pendrive y guárdalo fuera del ordenador.')
+    ],
+    ojo: [['bien', 'Restaurar esa copia', 'RESTAURAR del portal solo lo puede hacer el ADMINISTRADOR. Antes de restaurar se guarda sola una copia del estado actual en «COPIAS DEL PORTAL».']],
+    sig: ['perdida', 'actualizar'], kw: 'copia seguridad todo portal pendrive hacer copia zip completa'
+  },
+  {
+    id: 'actualizar', e: '⬆️', t: 'Instalar una versión nueva sin perder nada', apps: ['portal'], q: 'insp',
+    s: 'Te han pasado un zip nuevo del portal (PortalSeguridad_EJECUTABLE_BD…zip).',
+    pasos: [
+      P('Antes, haz una copia de todo (guía «Hacer una copia de seguridad de todo ahora»).'),
+      P('Cierra el portal y todas las aplicaciones.'),
+      P('Extrae el zip <b>CON_TU_CONFIGURACION</b> <b>encima</b> de la carpeta del portal (' + PT + ') y acepta <b>Reemplazar</b>.') +
+        dlg('Reemplazar u omitir archivos', 'El destino ya tiene 223 archivos con los mismos nombres.', ['Omitir estos archivos', 'Reemplazar los archivos en el destino'], { ic: '📁', ok: 1 }),
+      P('Abre el portal y comprueba que salen tus aplicaciones y que cada una abre sus datos.')
+    ],
+    ojo: [['mal', 'Cuidado con el zip normal', 'El zip sin «CON_TU_CONFIGURACION» trae la configuración de fábrica: si lo extraes encima, el portal sale vacío (se arregla con la guía de la configuración).'],
+      ['bien', 'Los datos no viajan en el zip', 'Ningún zip del portal trae datos: las carpetas de datos y DATOS-APP no se tocan.']],
+    sig: ['copiaya', 'config'], kw: 'actualizar version nueva zip reemplazar instalar encima'
+  },
+  {
+    id: 'otropc', e: '💻', t: 'Pasar el portal a otro ordenador', apps: ['portal'], q: 'insp',
+    s: 'Ordenador nuevo, cambio de puesto, Windows reinstalado o el antiguo se ha estropeado.',
+    pasos: [
+      P('En el ordenador nuevo, extrae el zip <b>…_CON_TU_CONFIGURACION.zip</b> (botón derecho ▸ Extraer todo) en el mismo sitio que en el antiguo (' + PT + ') o donde quieras. O copia la carpeta del portal <b>sin la carpeta</b> <code>DATOS-APP</code>.'),
+      P('Las carpetas de datos pueden seguir donde estén (red, pendrive) o copiarse al ordenador nuevo con las aplicaciones cerradas.'),
+      P('Abre el portal y cada aplicación: la primera vez, cada una pide su carpeta de datos (con la contraseña del Inspector de esa aplicación).'),
+      P('El Parte diario pide además una contraseña de instalación: <b>avisa al Inspector</b>.'),
+      P('Comprueba en cada aplicación que salen los últimos registros.')
+    ],
+    ojo: [['aviso', 'No uses dos ordenadores a la vez con la misma carpeta', 'Si el antiguo sigue funcionando, cierra allí las aplicaciones.']],
+    sig: ['norecuerda', 'dondedatos'], kw: 'otro ordenador nuevo pc mover cambiar trasladar instalar formateado reinstalado'
+  },
+
+  // ---------------- REFERENCIA ----------------
+  {
+    id: 'donde', e: '🗺️', t: 'Dónde está cada cosa', apps: ['todas'], q: 'todos',
+    s: 'Mapa de carpetas y archivos, para no perderse.', pasos: [], extra: () => mapa(), sig: ['dondedatos', 'glosario'],
+    kw: 'donde mapa carpetas archivos nombres db json copias estructura'
+  },
+  {
+    id: 'glosario', e: '📖', t: 'Palabras que salen (glosario)', apps: ['todas'], q: 'todos',
+    s: 'Qué significa cada cosa que sale en las guías y en las aplicaciones.', pasos: [], extra: () => glosario(), sig: ['donde'],
+    kw: 'glosario palabras significa que es definicion libro modo inspector espejo huella'
+  },
+  {
+    id: 'instalar', e: '📲', t: 'Tener esta guía en el móvil', apps: ['todas'], q: 'todos',
+    s: 'Para tenerla siempre a mano, aunque no haya cobertura.',
+    pasos: [
+      P('<b>iPhone:</b> abre la dirección de esta guía en <b>Safari</b>, pulsa el botón <b>Compartir</b> (cuadrado con flecha hacia arriba) y elige <b>Añadir a pantalla de inicio</b>.'),
+      P('<b>Android:</b> en Chrome, menú ⋮ ▸ <b>Añadir a pantalla de inicio</b> (o «Instalar aplicación»).'),
+      P('Ábrela una vez con conexión: desde entonces funciona sin cobertura.'),
+      P('Pulsa ⚙︎ (arriba a la derecha) y pon el nombre y el teléfono del Inspector: saldrá un botón para llamarle en cada guía. Se guarda solo en tu móvil.'),
+      P('Para pasársela a un compañero, envíale la dirección por WhatsApp.')
+    ],
+    sig: [], kw: 'instalar movil iphone android pantalla de inicio sin conexion compartir'
+  }
+];
+
+// ---------- mapa de carpetas ----------
+function mapa() {
+  const arbol = l => '<ul class="arbol">' + l.map(([n, nom, d]) => '<li style="--n:' + n + '"><code>' + (n ? '└ ' : '') + nom + '</code>' + (d ? '<small>' + d + '</small>' : '') + '</li>').join('') + '</ul>';
+  return '<p><b>La carpeta del portal</b> (donde está el .exe):</p>' + arbol([
+    [0, h(INST().portal || 'Portal de Seguridad') + '\\', ''],
+    [1, 'PORTAL DE SEGURIDAD.exe', 'El programa.'],
+    [1, 'CONFIGURACION DEL PORTAL.js', 'La portada del portal: aplicaciones, documentos, enlaces.'],
+    [1, 'COPIAS DE LA CONFIGURACION\\', 'Una copia cada vez que se pulsa GUARDAR en CONFIGURAR.'],
+    [1, 'COPIAS DEL PORTAL\\', 'Copia automática antes de cada RESTAURAR del portal.'],
+    [1, 'USUARIOS DEL PORTAL.json', 'Solo si se usan usuarios.'],
+    [1, 'DATOS-APP\\', '¡No borrar! Recuerda dónde están los datos de cada aplicación.'],
+    [1, 'PARTE DIARIO\\, LLAVERO\\…', 'El programa de cada aplicación. NO son los datos.']
+  ]) + '<p><b>La carpeta de datos de cada aplicación</b> (está donde se eligió: disco, red o pendrive). Ejemplo con el Parte diario:</p>' + arbol([
+    [0, h((INST().datos || {}).pd || '(carpeta de datos)') + '\\', ''],
+    [1, 'PARTE DIARIO.db', 'La base de datos: todos los años.'],
+    [1, 'COPIAS DE SEGURIDAD\\', ''],
+    [2, 'PARTE_DIARIO_2026 - fecha hora.json', 'Copia automática cada 10 minutos mientras se trabaja.'],
+    [2, 'PARTE_DIARIO_2026 - ANTERIOR.json', 'La versión buena de antes del último guardado.'],
+    [2, 'BASE DE DATOS\\', ''],
+    [3, 'PARTE DIARIO fecha hora.db', 'Copia de la base de datos al cerrar (las 10 últimas).'],
+    [1, 'fotos, imágenes, LISTADOS PDF…', ''],
+    [1, '… - ANTES DE LA BASE DE DATOS.json', 'El libro de antes de pasar a base de datos. No borrar.']
+  ]) + '<p class="nota">Los nombres cambian según la aplicación (desliza la tabla):</p>' + tablaNombres(['db', 'libro']) +
+    '<p class="nota">Las copias automáticas de cada año se llaman como el libro, con « - fecha hora» al final. El Llavero no tiene años.</p>';
+}
+
+// ---------- glosario ----------
+function glosario() {
+  const G = [
+    ['Portal de Seguridad', 'El programa (PORTAL DE SEGURIDAD.exe) que agrupa todas las aplicaciones. Cada aplicación se abre en su ventana.'],
+    ['Carpeta de datos', 'La carpeta donde cada aplicación guarda su información: la base de datos, las fotos, las copias y los PDF. Cada aplicación tiene la suya y se elige la primera vez.'],
+    ['Base de datos (.db)', 'El archivo con toda la información de una aplicación, de todos los años. Por ejemplo «PARTE DIARIO.db».'],
+    ['Libro', 'Los datos de un año de una aplicación (en el Llavero, uno solo). Va dentro de la base de datos; en las copias va como archivo .json.'],
+    ['Copia de seguridad', 'Copia automática del libro (.json) cada 10 minutos mientras se trabaja, en «COPIAS DE SEGURIDAD». Se recupera con RESTAURAR COPIA.'],
+    ['Copia de la base de datos', 'Copia del .db entero cada vez que se cierra la aplicación, en «COPIAS DE SEGURIDAD ▸ BASE DE DATOS» (las 10 últimas).'],
+    ['VERSIÓN ANTERIOR', 'La última versión buena del libro antes del último guardado. Sirve para deshacer un error reciente.'],
+    ['COPIA COMPLETA (ZIP)', 'Un zip con el libro del año, las fotos y los PDF de una aplicación, que se guarda donde tú digas.'],
+    ['Copia espejo', 'Una segunda carpeta (otro pendrive o la red) donde la aplicación copia sola el libro y las imágenes, por si falla el disco.'],
+    ['COPIA PORTAL', 'La copia de todo (portal y carpetas de datos de todas las aplicaciones) que se hace desde CONFIGURAR ▸ COPIA DE SEGURIDAD.'],
+    ['Modo Inspector', 'El modo de una aplicación con las opciones de configuración y recuperación. Pide la contraseña del Inspector de esa aplicación y se cierra solo tras 10 minutos sin uso.'],
+    ['CONFIGURAR', 'El modo del portal para cambiar sus aplicaciones, documentos, enlaces, usuarios y copias.'],
+    ['DATOS-APP', 'Carpeta junto al .exe que recuerda dónde está la carpeta de datos de cada aplicación. No se borra ni se copia a otro ordenador.'],
+    ['Huella de control', 'Una comprobación que hace la aplicación para saber si un libro está completo y no se ha tocado fuera de ella.'],
+    ['ABIERTO EN OTRO ORDENADOR', 'Marca que avisa si la misma aplicación está abierta en otro sitio, para no pisarse los cambios.'],
+    ['SIN GUARDAR', 'Aviso de arriba cuando no se puede guardar (pendrive quitado, red caída…). Se guarda solo en cuanto vuelve.']
+  ];
+  return '<dl class="glo">' + G.map(([t, d]) => '<dt>' + t + '</dt><dd>' + d + '</dd>').join('') + '</dl>';
+}
+
+// ---------- secciones de la pantalla de inicio ----------
+const SECCIONES = [
+  ['Empieza aquí', ['reglas', 'extensiones', 'dondedatos']],
+  ['No abre o se cuelga', ['colgada', 'apagon', 'noabre', 'appnoabre', 'config', 'html']],
+  ['Mensajes en pantalla', ['enuso', 'singuardar', 'noguardar', 'conflicto', 'desaparecer', 'movida', 'norecuerda', 'danado', 'bd', 'ocupada', 'inactividad']],
+  ['Recuperar datos', ['restaurar', 'equivocada', 'perdida', 'libronuevo', 'fotos', 'aniopasado', 'servicio']],
+  ['Contraseñas y usuarios', ['usuarios', 'insp', 'sinconfigurar']],
+  ['Portal', ['cfgcambiada', 'enlaces']],
+  ['Otros problemas', ['virus', 'fecha', 'pantalla', 'imprimir']],
+  ['Cambios y copias', ['copiaya', 'actualizar', 'otropc']],
+  ['Referencia', ['donde', 'glosario', 'instalar']]
+];
+// primeros auxilios: los tres más frecuentes, en grande arriba
+const AUXILIOS = [['colgada', '🥶', 'Se ha colgado'], ['singuardar', '💾', 'SIN GUARDAR'], ['enuso', '👥', 'Abierto en otro ordenador']];
+
+// ---------- DIAGNÓSTICO: preguntas para llegar a la guía ----------
+const DIAG = {
+  inicio: { p: '¿Qué está pasando?', o: [
+    ['No abre, se cuelga o va mal', 'El portal o una aplicación no arranca o no responde', 'q:abre'],
+    ['Sale un mensaje', 'Un aviso o error en pantalla', 'q:mensaje'],
+    ['Faltan datos o están mal', 'Registros borrados, todo vacío, fotos, otro año…', 'q:datos'],
+    ['Contraseñas o usuarios', 'No puedo entrar o no me deja', 'q:claves'],
+    ['Voy a cambiar algo', 'Otro ordenador, versión nueva, copia', 'q:cambio'],
+    ['Otra cosa', 'Virus, fecha, impresora, tamaño…', 'q:otros']
+  ] },
+  abre: { p: '¿Qué no va?', o: [
+    ['El portal entero no abre', 'PORTAL DE SEGURIDAD.exe', 'g:noabre'],
+    ['El portal sale vacío', 'Sin aplicaciones ni documentos', 'g:config'],
+    ['Una aplicación no abre desde el portal', 'Pulso y no pasa nada', 'g:appnoabre'],
+    ['Una aplicación se ha colgado', 'En blanco, no responde', 'g:colgada'],
+    ['Se fue la luz o se apagó', 'Con la aplicación abierta', 'g:apagon'],
+    ['Una aplicación pide la carpeta', 'Pantalla de inicio con botones', 'q:carpeta'],
+    ['Una aplicación da error al abrir', 'No se ha podido abrir…', 'g:danado']
+  ] },
+  carpeta: { p: '¿Qué dice la pantalla?', o: [
+    ['«Carpeta de datos: …» con un botón ABRIR…', 'Y luego «ya no está en…: búscala»', 'g:movida'],
+    ['«Avisa al Inspector»', 'No recuerda la carpeta', 'g:norecuerda'],
+    ['«Bienvenido… ELEGIR CARPETA DE DATOS»', 'Como si fuera la primera vez', 'g:norecuerda'],
+    ['«todavía no tiene ningún libro»', 'Ofrece crear un libro nuevo', 'g:libronuevo']
+  ] },
+  mensaje: { p: '¿Qué mensaje sale?', o: [
+    ['ABIERTO EN OTRO ORDENADOR', 'Abrir igualmente / No abrir', 'g:enuso'],
+    ['SIN GUARDAR', 'Arriba, en la barra', 'g:singuardar'],
+    ['¡ATENCIÓN! No se ha podido guardar', 'Se vuelve a intentar sola…', 'g:noguardar'],
+    ['¡ATENCIÓN! Mientras tenías abierto el libro…', 'Otro ordenador lo ha modificado', 'g:conflicto'],
+    ['¡ATENCIÓN! Iban a desaparecer de golpe…', '', 'g:desaparecer'],
+    ['Dañado / huella de control', 'No se puede leer', 'g:danado'],
+    ['base de datos: …', 'Error de la base de datos', 'g:bd'],
+    ['Ocupada / Sin permiso / Disco lleno', '', 'g:ocupada'],
+    ['Se ha vuelto al modo normal…', 'Modo Inspector sin usar', 'g:inactividad'],
+    ['La carpeta ya no está en…', 'Búscala y elígela', 'g:movida'],
+    ['Configuración dañada / ha cambiado / otro portal', 'En el portal', 'q:portal']
+  ] },
+  portal: { p: '¿Cuál de los dos?', o: [
+    ['«está dañado… se muestra la configuración inicial»', 'Al abrir el portal', 'g:config'],
+    ['«LA CONFIGURACIÓN HA CAMBIADO» u «OTRO PORTAL»', 'Al pulsar GUARDAR en CONFIGURAR', 'g:cfgcambiada']
+  ] },
+  datos: { p: '¿Qué ha pasado con los datos?', o: [
+    ['Se han borrado o cambiado registros', 'Quiero volver a como estaba', 'g:restaurar'],
+    ['He restaurado la copia que no era', '', 'g:equivocada'],
+    ['Sale todo vacío', 'Como recién estrenada', 'g:libronuevo'],
+    ['Faltan los del año pasado', 'Ha cambiado el año', 'g:aniopasado'],
+    ['Faltan fotos o imágenes', '', 'g:fotos'],
+    ['No sale nada en Revisión de pulsadores', '', 'g:servicio'],
+    ['Se ha perdido la carpeta de datos', 'Borrada, disco roto, pendrive perdido', 'g:perdida'],
+    ['La base de datos está dañada', '', 'g:bd']
+  ] },
+  claves: { p: '¿Qué pasa?', o: [
+    ['No puedo entrar en el portal', 'Usuario bloqueado, contraseña olvidada, sesión caducada', 'g:usuarios'],
+    ['No me sale CONFIGURAR ni el Modo Inspector', '', 'g:sinconfigurar'],
+    ['Nadie sabe la contraseña del Inspector', 'De una aplicación', 'g:insp'],
+    ['El Parte diario pide contraseña de instalación', 'En un ordenador nuevo', 'g:norecuerda']
+  ] },
+  cambio: { p: '¿Qué vas a hacer?', o: [
+    ['Pasar el portal a otro ordenador', '', 'g:otropc'],
+    ['Instalar una versión nueva', '', 'g:actualizar'],
+    ['Hacer una copia de todo', '', 'g:copiaya']
+  ] },
+  otros: { p: '¿Qué ocurre?', o: [
+    ['Archivos raros o piden dinero', 'Posible virus', 'g:virus'],
+    ['La fecha u hora está mal', '', 'g:fecha'],
+    ['Se ve muy grande o muy pequeña', '', 'g:pantalla'],
+    ['No imprime o no encuentro el PDF', '', 'g:imprimir'],
+    ['Un documento del portal no abre', '', 'g:enlaces']
+  ] }
+};
+
+// =====================================================================
+// MOTOR: pantallas, navegación, instalación y memoria del móvil
+// =====================================================================
+const $ = s => document.querySelector(s);
+const vista = $('#vista');
+const esc = h;
+const sinAcentos = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const mem = {
+  get(k, d) { try { const v = localStorage.getItem('sos-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sos-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+let filtroApp = mem.get('app', 'todas'), textoBusca = '';
+
+// ---------- TU INSTALACIÓN: dónde está el portal (y, si se sabe, la carpeta de datos de cada aplicación) ----------
+const INST = () => mem.get('inst', { portal: '', datos: {} });
+const limpiaRuta = r => String(r || '').trim().replace(/^"+|"+$/g, '').replace(/\//g, '\\').replace(/\\+$/, '');
+const unir = (base, sub) => limpiaRuta(base) + '\\' + sub;
+// las fichas ⟪P⟫ y ⟪D:app⟫ de las guías se cambian por las carpetas de esta instalación
+function rutas(html, g) {
+  const I = INST(), solo = g ? g.apps.filter(a => DATOS.includes(a)) : [];
+  return html.replace(/⟪P⟫/g, I.portal ? '<span class="arch">' + esc(I.portal) + '</span>' : 'la carpeta del portal')
+    .replace(/⟪D:([a-z$]+)⟫/g, (_, id) => {
+      let gen = false;
+      if (id === '$') { id = DATOS.includes(filtroApp) ? filtroApp : solo.length === 1 ? solo[0] : ''; gen = !id; }
+      const r = id && (I.datos || {})[id];
+      if (r) return '<span class="arch">' + esc(r) + '</span>';
+      if (gen) return Object.keys(I.datos || {}).length ? 'mírala en «Tus carpetas», arriba' : 'guía «¿Dónde está la carpeta de datos?»';
+      return 'la carpeta de datos de ' + esc(nombreApp(id));
+    });
+}
+// cuadro «Tus carpetas» al principio de cada guía
+function tusCarpetas(g) {
+  const I = INST(), d = I.datos || {};
+  const apps = g.apps.includes('todas') ? DATOS : g.apps.filter(a => DATOS.includes(a));
+  const l = [];
+  if (I.portal) l.push(['🛡️ Portal de Seguridad', I.portal]);
+  apps.filter(a => d[a]).forEach(a => l.push([APPS.find(x => x.id === a).e + ' Datos de ' + nombreApp(a), d[a]]));
+  if (!l.length) return '<a class="fila suave" href="#/instalacion"><span class="e">📍</span><span class="t"><b>Di dónde está instalado el portal</b><small>Y las guías te dirán las carpetas exactas</small></span><span class="f">›</span></a>';
+  return '<details class="rutas"' + (mem.get('rutas-abiertas', true) ? ' open' : '') + '><summary>📍 Tus carpetas</summary>' +
+    l.map(([t, r]) => '<div class="ruta-l"><small>' + esc(t) + '</small><code>' + esc(r) + '</code></div>').join('') +
+    '<a class="nota" href="#/instalacion">Cambiar</a></details>';
+}
+
+const guia = id => GUIAS.find(g => g.id === id);
+const valeApp = g => filtroApp === 'todas' || g.apps.includes('todas') || g.apps.includes(filtroApp);
+const tagQuien = q => '<span class="tag ' + QUIEN[q][0] + '">' + QUIEN[q][1] + '</span>';
+const filaGuia = g => '<a class="fila" href="#/g/' + g.id + '"><span class="e">' + g.e + '</span><span class="t"><b>' + esc(g.t) + '</b>' + tagQuien(g.q) + '</span><span class="f">›</span></a>';
+
+function contacto() {
+  const c = mem.get('contacto', {});
+  if (!c.nombre && !c.tel) return '';
+  return '<div class="tarjeta"><b>¿Atascado?</b> Llama a ' + esc(c.nombre || 'el Inspector') + '.' +
+    (c.tel ? '<div class="acciones"><a class="boton" href="tel:' + esc(c.tel.replace(/[^\d+]/g, '')) + '">📞 Llamar</a><a class="boton sec" href="https://wa.me/' + esc(c.tel.replace(/[^\d]/g, '')) + '">WhatsApp</a></div>' : '') + '</div>';
+}
+
+// ---------- INICIO ----------
+function inicio() {
+  if (!mem.get('instVista', false)) return ir('/instalacion');
+  titulo('SOS Portal', false);
+  window.scrollTo(0, 0);
+  const chips = '<div class="chips">' + [['todas', 'Todas']].concat(APPS.map(a => [a.id, a.e + ' ' + a.n])).map(([id, n]) => '<button class="chip' + (filtroApp === id ? ' on' : '') + '" data-app="' + id + '">' + n + '</button>').join('') + '</div>';
+  vista.innerHTML =
+    '<div class="buscar"><span>🔍</span><input id="busca" type="search" placeholder="Busca: dañado, pendrive, contraseña…" autocomplete="off" value="' + esc(textoBusca) + '"></div>' +
+    chips + '<div id="lista"></div>';
+  const inp = $('#busca');
+  inp.oninput = () => { textoBusca = inp.value; lista(); };
+  vista.querySelectorAll('[data-app]').forEach(b => b.onclick = () => { filtroApp = b.dataset.app; mem.set('app', filtroApp); vista.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); lista(); });
+  lista();
+}
+
+function lista() {
+  const z = $('#lista'); if (!z) return;
+  const q = sinAcentos(textoBusca.trim());
+  if (q) {
+    const pal = q.split(/\s+/);
+    const r = GUIAS.filter(valeApp).filter(g => { const t = sinAcentos(g.t + ' ' + g.s.replace(/<[^>]*>/g, ' ') + ' ' + g.kw); return pal.every(p => t.includes(p)); });
+    z.innerHTML = r.length ? '<h2>Resultados</h2><div class="grupo">' + r.map(filaGuia).join('') + '</div>' : '<div class="vacio">No hay ninguna guía con «' + esc(textoBusca) + '».<br>Prueba con otra palabra o usa «¿Qué está pasando?».</div>';
+    return;
+  }
+  const I = INST();
+  let x = '<a class="urgente" href="#/d/inicio"><span style="font-size:26px">🩺</span><span><b>¿Qué está pasando?</b><br>Responde 2 o 3 preguntas y te llevo a la guía.</span></a>' +
+    '<h2>Lo más frecuente</h2><div class="aux">' + AUXILIOS.map(([id, e, t]) => '<a href="#/g/' + id + '"><span>' + e + '</span>' + t + '</a>').join('') + '</div>' +
+    (I.portal ? '<a class="fila suave tarjeta-fila" href="#/instalacion"><span class="e">🛡️</span><span class="t"><small>Tu portal está en</small><b class="mono">' + esc(I.portal) + '</b></span><span class="f">›</span></a>'
+      : '<a class="fila suave tarjeta-fila" href="#/instalacion"><span class="e">📍</span><span class="t"><b>¿Dónde está instalado el portal?</b><small>Dímelo y las guías te darán las carpetas exactas</small></span><span class="f">›</span></a>');
+  for (const [t, ids] of SECCIONES) {
+    const gs = ids.map(guia).filter(Boolean).filter(valeApp);
+    if (gs.length) x += '<h2>' + t + '</h2><div class="grupo">' + gs.map(filaGuia).join('') + '</div>';
+  }
+  x += contacto();
+  x += '<p class="pie">' + GUIAS.length + ' guías · funciona sin conexión.<br>Para tenerla a mano: en Safari, Compartir ▸ «Añadir a pantalla de inicio».</p>';
+  z.innerHTML = x;
+}
+
+// ---------- UNA GUÍA ----------
+function verGuia(id) {
+  const g = guia(id); if (!g) return ir('');
+  titulo(g.t, true);
+  const hechos = mem.get('pasos-' + id, []);
+  let x = '<div class="tarjeta cab"><div style="font-size:34px">' + g.e + '</div><h3>' + esc(g.t) + '</h3>' + tagQuien(g.q) +
+    (g.apps.includes('todas') ? '<span class="tag app">Todas las aplicaciones</span>' : g.apps.map(a => '<span class="tag app">' + esc(nombreApp(a)) + '</span>').join('')) +
+    '<div class="sintoma"><b>' + (g.pasos.length ? 'Cuándo usarla: ' : '') + '</b>' + g.s + '</div>' + tusCarpetas(g) + '</div>';
+  if (g.pasos.length) {
+    x += '<div class="tarjeta"><div style="display:flex;justify-content:space-between;align-items:center"><b>Pasos</b><button class="boton sec" id="reset" style="padding:6px 10px;font-size:14px">Empezar de nuevo</button></div>' +
+      '<div class="prog"><i id="prog"></i></div><ol class="pasos">' +
+      g.pasos.map((p, i) => '<li class="paso' + (hechos.includes(i) ? ' hecho' : '') + '" data-i="' + i + '"><button class="n" aria-label="Marcar paso ' + (i + 1) + '">' + (hechos.includes(i) ? '✓' : i + 1) + '</button><div class="tx">' + p + '</div></li>').join('') + '</ol></div>';
+  }
+  if (g.extra) x += '<div class="tarjeta">' + g.extra() + '</div>';
+  if (g.ojo) x += g.ojo.map(([c, t, y]) => '<div class="ojo ' + c + '"><b>' + esc(t) + '</b>' + y + '</div>').join('');
+  if (g.q === 'resp' || g.q === 'insp') x += '<p class="nota">' + (g.q === 'resp' ? 'Esta la tiene que resolver el Inspector.' : 'Hace falta la contraseña del Inspector de la aplicación (o del portal). Si no la tienes, avisa al Inspector.') + '</p>';
+  if (g.sig && g.sig.length) x += '<h2>Ver también</h2><div class="grupo">' + g.sig.map(guia).filter(Boolean).map(filaGuia).join('') + '</div>';
+  x += contacto();
+  vista.innerHTML = rutas(x, g);
+  const pintarProg = () => { const n = vista.querySelectorAll('.paso.hecho').length, t = g.pasos.length; const p = $('#prog'); if (p) p.style.width = (t ? 100 * n / t : 0) + '%'; };
+  vista.querySelectorAll('.paso .n').forEach(b => b.onclick = () => {
+    const li = b.parentElement, i = +li.dataset.i, on = !li.classList.contains('hecho');
+    li.classList.toggle('hecho', on); b.textContent = on ? '✓' : i + 1;
+    const l = new Set(mem.get('pasos-' + id, [])); on ? l.add(i) : l.delete(i); mem.set('pasos-' + id, [...l]);
+    pintarProg();
+    if (on && navigator.vibrate) navigator.vibrate(8);
+  });
+  const r = $('#reset'); if (r) r.onclick = () => { mem.set('pasos-' + id, []); verGuia(id); };
+  const d = vista.querySelector('details.rutas'); if (d) d.ontoggle = () => mem.set('rutas-abiertas', d.open);
+  pintarProg();
+  window.scrollTo(0, 0);
+}
+
+// ---------- DIAGNÓSTICO ----------
+function verDiag(k) {
+  const d = DIAG[k]; if (!d) return ir('');
+  titulo('¿Qué está pasando?', true);
+  vista.innerHTML = '<div class="tarjeta"><div class="pregunta">' + esc(d.p) + '</div>' +
+    d.o.map(([t, s, dst]) => '<button class="opcion" data-d="' + dst + '">' + esc(t) + (s ? '<small>' + esc(s) + '</small>' : '') + '</button>').join('') + '</div>' +
+    '<p class="nota">¿No encuentras tu caso? Vuelve atrás y usa el buscador, o lee «Antes de tocar nada».</p>';
+  vista.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const [t, id] = b.dataset.d.split(':'); ir(t === 'g' ? '/g/' + id : '/d/' + id); });
+  window.scrollTo(0, 0);
+}
+
+// ---------- TU INSTALACIÓN (lo primero que se pregunta) ----------
+function verInstalacion() {
+  const I = INST(), primera = !mem.get('instVista', false);
+  titulo('Tu instalación', !primera);
+  const ej = I.portal || 'D:\\Portal de Seguridad';
+  vista.innerHTML =
+    (primera ? '<div class="tarjeta" style="text-align:center"><div style="font-size:44px">🛡️</div><h3 style="margin:4px 0 6px">SOS Portal</h3><p style="margin:0">El manual para devolver a la normalidad el Portal de Seguridad y sus aplicaciones.</p></div>' : '') +
+    '<div class="tarjeta"><div class="pregunta">¿Dónde está instalado el Portal de Seguridad?</div>' +
+    '<p style="margin:0 0 8px">Es la carpeta donde está <b>PORTAL DE SEGURIDAD.exe</b>. A partir de ahí, las guías te dirán dónde está cada cosa.</p>' +
+    '<input id="i-portal" class="entrada mono" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="D:\\Portal de Seguridad" value="' + esc(I.portal || '') + '">' +
+    '<details class="ayuda-ruta"><summary>¿Cómo lo sé?</summary>' +
+    P('En el ordenador, botón derecho sobre el icono del portal (en el escritorio) ▸ <b>Abrir ubicación del archivo</b>. Si sale «Mostrar más opciones», púlsalo antes.') +
+    P('Se abre la carpeta. Haz clic en la <b>barra de dirección</b> de arriba: se ve la ruta entera. Escríbela aquí tal cual.') +
+    exp('<span class="resalta" style="background:#fff;padding:1px 4px;border-radius:3px">D:\\Portal de Seguridad</span>' + MANO, [['🛡️', 'PORTAL DE SEGURIDAD.exe', '', 'sel'], ['📜', 'CONFIGURACION DEL PORTAL.js', ''], ['📁', 'DATOS-APP', ''], ['📁', 'PARTE DIARIO', '']], 'La ruta está en la barra de arriba') +
+    '</details><div id="i-deriva"></div></div>' +
+    '<div class="tarjeta"><div class="pregunta" style="font-size:16px">Carpetas de datos de cada aplicación <span class="tag todos">Opcional</span></div>' +
+    '<p style="margin:0 0 4px">Cada aplicación eligió su carpeta de datos la primera vez (en el disco, la red o un pendrive). Si las sabes, apúntalas y las guías te las dirán.</p>' +
+    '<p class="nota" style="margin:0 0 6px">Para verlas: en el portal, ' + R('CONFIGURAR ▸ COPIA DE SEGURIDAD') + ' enseña la carpeta de datos de cada aplicación.</p>' +
+    APPS_DATOS.map(a => '<label class="campo" for="i-' + a.id + '">' + a.e + ' ' + a.n + ' <small>(la que tiene «' + a.db + '»)</small></label><input id="i-' + a.id + '" class="entrada mono" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + esc(unir(ej, 'DATOS ' + a.T)) + '" value="' + esc((I.datos || {})[a.id] || '') + '">').join('') +
+    '</div><div class="acciones" style="margin:4px 0 10px"><button class="boton" id="i-ok">Guardar y empezar</button>' + (primera ? '<button class="boton sec" id="i-no">Ahora no</button>' : '') + '</div>' +
+    '<p class="nota">Se guarda solo en este móvil. Se puede cambiar cuando quieras desde ⚙︎.</p>';
+  const deriva = () => {
+    const pr = limpiaRuta($('#i-portal').value);
+    $('#i-deriva').innerHTML = pr ? '<p class="nota" style="margin:10px 0 4px">Entonces, en ese ordenador:</p><div class="ruta-l"><small>El programa</small><code>' + esc(unir(pr, 'PORTAL DE SEGURIDAD.exe')) + '</code></div>' +
+      '<div class="ruta-l"><small>La configuración del portal</small><code>' + esc(unir(pr, 'CONFIGURACION DEL PORTAL.js')) + '</code></div>' +
+      '<div class="ruta-l"><small>Copias de la configuración</small><code>' + esc(unir(pr, 'COPIAS DE LA CONFIGURACION')) + '</code></div>' +
+      '<div class="ruta-l"><small>Copias antes de restaurar el portal</small><code>' + esc(unir(pr, 'COPIAS DEL PORTAL')) + '</code></div>' +
+      '<div class="ruta-l"><small>Memoria de las carpetas (no borrar)</small><code>' + esc(unir(pr, 'DATOS-APP')) + '</code></div>' : '';
+  };
+  $('#i-portal').oninput = deriva; deriva();
+  $('#i-ok').onclick = () => {
+    const datos = {}; APPS_DATOS.forEach(a => { const v = limpiaRuta($('#i-' + a.id).value); if (v) datos[a.id] = v; });
+    mem.set('inst', { portal: limpiaRuta($('#i-portal').value), datos }); mem.set('instVista', true); ir('');
+  };
+  const no = $('#i-no'); if (no) no.onclick = () => { mem.set('instVista', true); ir(''); };
+  window.scrollTo(0, 0);
+}
+
+// ---------- AJUSTES (⚙︎) ----------
+function verAjustes() {
+  titulo('Ajustes', true);
+  const c = mem.get('contacto', {}), I = INST();
+  vista.innerHTML =
+    '<a class="fila tarjeta-fila" href="#/instalacion"><span class="e">🛡️</span><span class="t"><b>Tu instalación</b><small class="mono">' + esc(I.portal || 'Sin indicar') + '</small></span><span class="f">›</span></a>' +
+    '<div class="tarjeta"><b>Contacto del Inspector</b><p style="margin:6px 0 0">A quién llamar si algo no sale. Se guarda <b>solo en este móvil</b>.</p>' +
+    '<label class="campo" for="c-n">Nombre</label><input id="c-n" class="entrada" value="' + esc(c.nombre || '') + '" placeholder="Por ejemplo: Jorge (Inspector)">' +
+    '<label class="campo" for="c-t">Teléfono</label><input id="c-t" class="entrada" type="tel" value="' + esc(c.tel || '') + '" placeholder="+34 600 000 000">' +
+    '<div class="acciones" style="margin-top:14px"><button class="boton" id="c-g">Guardar</button><button class="boton sec" id="c-b">Borrar</button></div></div>' +
+    '<div class="tarjeta"><b>Pasos marcados</b><p style="margin:6px 0 10px">Los pasos que marcas en cada guía se recuerdan en este móvil.</p><button class="boton sec" id="c-p">Desmarcar todos los pasos</button></div>' +
+    '<p class="pie">SOS Portal · manual de recuperación · v2</p>';
+  $('#c-g').onclick = () => { mem.set('contacto', { nombre: $('#c-n').value.trim(), tel: $('#c-t').value.trim() }); ir(''); };
+  $('#c-b').onclick = () => { mem.set('contacto', {}); verAjustes(); };
+  $('#c-p').onclick = () => { GUIAS.forEach(g => mem.set('pasos-' + g.id, [])); $('#c-p').textContent = 'Hecho ✓'; };
+}
+
+// ---------- navegación (#/g/id, #/d/id, #/instalacion, #/ajustes) ----------
+function titulo(t, atras) { $('#titulo').textContent = t; $('#atras').classList.toggle('si', !!atras); document.title = (atras ? t + ' · ' : '') + 'SOS Portal'; }
+function ir(r) { const n = r ? '#' + r : '#/'; if (location.hash === n) ruta(); else location.hash = n; }
+function ruta() {
+  const hs = location.hash.replace(/^#\/?/, '');
+  const [t, id] = hs.split('/');
+  if (t === 'g') verGuia(id); else if (t === 'd') verDiag(id || 'inicio'); else if (t === 'instalacion') verInstalacion(); else if (t === 'ajustes') verAjustes(); else inicio();
+}
+window.addEventListener('hashchange', ruta);
+$('#atras').onclick = () => { if (history.length > 1) history.back(); else ir(''); };
+$('#b-ajustes').onclick = () => ir('/ajustes');
+ruta();
+
+// ---------- sin conexión ----------
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+</script>
+</body>
+</html>
