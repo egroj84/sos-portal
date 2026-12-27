@@ -227,7 +227,8 @@ const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '
 const APPS = [
   { id: 'portal', n: 'Portal de Seguridad', e: '🛡️' },
   { id: 'pd', n: 'Parte diario', e: '📋', T: 'PARTE DIARIO', db: 'PARTE DIARIO.db', libro: 'PARTE_DIARIO_2026.json', copia: 'PARTE_DIARIO_2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL PARTE DIARIO' },
-  { id: 'pe', n: 'Pertenencias', e: '🎒', T: 'PERTENENCIAS', db: 'PERTENENCIAS.db', libro: 'PERTENENCIAS 2026.json', copia: 'PERTENENCIAS 2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL REGISTRO' },
+  { id: 'pe', n: 'Pertenencias (General)', e: '🎒', T: 'PERTENENCIAS', db: 'PERTENENCIAS.db', libro: 'PERTENENCIAS 2026.json', copia: 'PERTENENCIAS 2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL REGISTRO' },
+  { id: 'pesm', n: 'Pertenencias Salud Mental (UHSM)', e: '🧠', T: 'PERTENENCIAS SALUD MENTAL', db: 'PERTENENCIAS SALUD MENTAL.db', libro: 'PERTENENCIAS SALUD MENTAL 2026.json', copia: 'PERTENENCIAS SALUD MENTAL 2026 - 2026-12-15 00.05.00.json', abrir: 'ABRIR EL REGISTRO' },
   { id: 'op', n: 'Objetos perdidos', e: '🔎', T: 'OBJETOS PERDIDOS', db: 'OBJETOS PERDIDOS.db', libro: 'OBJETOS PERDIDOS 2026.json', copia: 'OBJETOS PERDIDOS 2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL REGISTRO' },
   { id: 'rp', n: 'Revisión de pulsadores', e: '🔔', T: 'REVISION DE PULSADORES', db: 'REVISION DE PULSADORES.db', libro: 'REVISION_PULSADORES_URG_2026.json', copia: 'REVISION_PULSADORES_URG_2026 - 2026-12-03 10.15.00.json', abrir: 'ABRIR LAS REVISIONES' },
   { id: 'll', n: 'Llavero', e: '🔑', T: 'LLAVERO', db: 'LLAVERO.db', libro: 'LLAVERO.json', copia: 'LLAVERO - 2026-12-03 10.15.00.json', abrir: 'ABRIR EL LLAVERO' }
@@ -647,7 +648,7 @@ const GUIAS = [
     sig: ['dondedatos', 'aniopasado'], kw: 'vacio todo vacio libro nuevo creado por error sin registros otra carpeta'
   },
   {
-    id: 'fotos', e: '🖼️', t: 'Faltan fotos o imágenes', apps: ['pe', 'op', 'pd'], q: 'insp',
+    id: 'fotos', e: '🖼️', t: 'Faltan fotos o imágenes', apps: ['pe', 'pesm', 'op', 'pd'], q: 'insp',
     s: 'Los registros están, pero las fotos o imágenes no se ven o salen rotas.',
     pasos: [
       P('Las fotos están en la <b>carpeta de datos</b> (' + DT('$') + '), en su carpeta de fotos o imágenes del año (no dentro del .db).'),
@@ -661,16 +662,35 @@ const GUIAS = [
     sig: ['perdida'], kw: 'fotos imagenes faltan no se ven rotas revisar imagenes carpeta fotos'
   },
   {
+    id: 'difuminar', e: '🖌️', t: 'Difuminar (pixelar) una matrícula o una cara en una foto', apps: ['pd'], q: 'todos',
+    s: 'Quieres tapar una matrícula, una cara u otro dato antes de guardar una foto en un registro o en una novedad pendiente.',
+    pasos: [
+      P('Añade o abre la foto como siempre y pulsa ' + B('Difuminar…') + ' junto a la imagen.') +
+        exp('Registro', [['🖼️', 'foto1.jpg', '', 'sel']], 'Botón «Difuminar…» junto a la foto, al lado de «Quitar»'),
+      P('Se abre un editor con la foto en grande. Mueve el deslizador de <b>tamaño del pincel</b> para ajustarlo al tamaño de la matrícula o la cara.'),
+      P('Pasa el dedo o el ratón por encima de la zona a tapar: queda pixelada (a cuadritos), no borrosa. Puedes repetir el trazo varias veces para tapar bien.'),
+      P('Si te pasas, ' + B('Deshacer trazo') + ' quita el último pincelazo. ' + B('Deshacer todo') + ' vuelve a dejar la foto como al abrirla.'),
+      P('Pulsa ' + B('Guardar cambios') + '. La foto pixelada sustituye a la que había en ese hueco (todavía puedes pulsar GUARDAR o Cancelar en el registro antes de que se quede fija de verdad).')
+    ],
+    ojo: [['mal', 'No se puede deshacer después de guardar el registro', 'El pixelado es permanente: una vez guardado el registro, dentro de la aplicación no hay forma de recuperar la foto original de debajo. Si necesitas conservar el original sin tapar, guárdalo tú aparte (fuera de la aplicación) antes de difuminar.'],
+      ['aviso', 'No sale el botón «Difuminar…»', 'Es una función de versiones nuevas del Parte diario. Si no aparece, el portal de ese ordenador está desactualizado: guía «Instalar una versión nueva sin perder nada».']],
+    sig: ['fotos'], kw: 'difuminar pixelar tapar matricula cara borroso pincel foto imagen difuminado editor de imagen'
+  },
+  {
     id: 'aniopasado', e: '📅', t: 'No salen los registros del año pasado (o ha cambiado el año)', apps: DATOS, q: 'insp',
     s: 'Ha empezado el año y faltan los registros de antes, o necesitas consultar otro año.',
     pasos: [
       P('Cada año es un libro distinto (dentro del mismo .db). No se han perdido: hay que <b>abrir ese año</b>. El Llavero no tiene años.'),
-      P('<b>Objetos perdidos y Pertenencias:</b> ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR') + ' ▸ <b>Años y copias</b> ▸ ' + B('ABRIR 2025') + ' (sale un botón por cada año).') +
-        appBar('PERTENENCIAS', 'CONTROL', { cuerpo: '<div class="app-sec">AÑOS Y COPIAS</div><small style="color:#5d6878">Años en la carpeta: 2025 · <b>2026 (abierto)</b></small><br>' + bt('ABRIR 2025', '', true) + bt('PREPARAR NUEVO AÑO') + bt('RESTAURAR COPIA') }),
-      P('<b>Parte diario y Revisión de pulsadores:</b> ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ ABRIR OTRO AÑO') + '.'),
-      P('<b>Año nuevo sin libro:</b> en noviembre y diciembre, ' + B('PREPARAR NUEVO AÑO') + ' crea el del año siguiente con las mismas listas, ajustes y contraseñas.')
+      P('<b>Pertenencias (las dos) y Objetos perdidos:</b> el cambio de año es <b>automático</b>, a las 00:00 del 1 de enero: se crea solo el libro del año nuevo, vacío (no se traspasa ningún objeto ni pertenencia del año anterior). No hace falta pulsar nada.'),
+      P('Durante unas semanas se ven <b>los dos años a la vez</b> (el actual y el anterior) para poder consultarlos y hacer entregas. Arriba se elige con cuál se trabaja.') +
+        appBar('PERTENENCIAS', 'CONTROL', { cuerpo: '<div class="app-sec">AÑOS Y COPIAS</div><small style="color:#5d6878">Años en la carpeta: <b>2027 (abierto)</b> · 2026</small><br>' + bt('ABRIR 2026', '', true) + bt('RESTAURAR COPIA') }),
+      P('<b>Con un año que no es el actual abierto, no se puede hacer una recogida nueva</b> (solo consultar y hacer entregas). Si la aplicación no deja registrar algo nuevo, mira primero qué año tienes abierto arriba.'),
+      P('Los años más antiguos que el anterior y el actual solo los abre el <b>Inspector</b> (' + R('ABRIR 2025') + ' y anteriores, dentro de Años y copias).'),
+      P('<b>Parte diario:</b> cambia de año él solo en el <b>turno de mañana del 1 de enero</b>, y sí traspasa al año nuevo las <b>novedades pendientes</b> que quedaran sin resolver.'),
+      P('<b>Revisión de pulsadores:</b> ' + R('CONTROL ▸ ACTIVAR MODO INSPECTOR ▸ ABRIR OTRO AÑO') + ' para consultar otro año.')
     ],
-    sig: ['libronuevo'], kw: 'año pasado anterior nuevo año abrir otro año preparar nuevo año enero cambio de año'
+    ojo: [['aviso', 'Si en Pertenencias u Objetos perdidos todavía no existe el libro del año nuevo (antes del 1 de enero)', 'Puede abrirse igualmente ya mismo pulsando ' + B('PREPARAR NUEVO AÑO') + ', con las mismas listas, ajustes y contraseñas que el año actual. No es obligatorio: si no se pulsa, se crea solo a las 00:00.']],
+    sig: ['libronuevo'], kw: 'año pasado anterior nuevo año abrir otro año preparar nuevo año enero cambio de año automatico dos años recogida entrega'
   },
   {
     id: 'servicio', e: '🔔', t: 'Revisión de pulsadores: no salen las revisiones', apps: ['rp'], q: 'todos',
@@ -717,6 +737,40 @@ const GUIAS = [
       P('Si crees que tu usuario debería tener papel INSPECTOR, díselo al Inspector (se cambia en ' + R('USUARIOS ▸ Cambiar papel') + ').')
     ],
     sig: ['usuarios'], kw: 'configurar no aparece boton modo usuario papel inspector no deja'
+  },
+  {
+    id: 'inspred', e: '🔀', t: 'La contraseña de INSPECTOR no es la misma en los dos ordenadores', apps: ['portal'], q: 'insp',
+    s: 'El portal está instalado en dos ordenadores con los datos compartidos en una carpeta de red, pero la contraseña de INSPECTOR que funciona en uno no funciona en el otro (o un usuario nuevo creado en uno no aparece en el otro).',
+    pasos: [
+      P('Es un fallo conocido: el archivo con los usuarios del portal (' + A('USUARIOS DEL PORTAL.json') + ') está junto al programa en cada ordenador, no dentro de la carpeta de datos que viaja por red. Por eso cada instalación puede tener su propia lista de usuarios y contraseñas, aunque los datos de las aplicaciones sí estén compartidos.'),
+      P('<b>Para igualarlas ahora mismo:</b> cierra el portal en los dos ordenadores. En el ordenador donde sí funciona la contraseña, copia el archivo ' + A('USUARIOS DEL PORTAL.json') + ' (está en la misma carpeta que ' + A('PORTAL DE SEGURIDAD.exe') + ') y pégalo en esa misma carpeta del otro ordenador, sustituyendo al que había.'),
+      P('Abre el portal en el ordenador que antes no dejaba entrar: ya debería aceptar la misma contraseña.'),
+      P('Para que no vuelva a pasar, pide al Inspector que mueva ese archivo a la carpeta de red donde están los demás datos compartidos, y deje en cada ordenador un acceso directo con ese nombre que apunte allí.')
+    ],
+    ojo: [['aviso', 'Las contraseñas están cifradas', 'No se pueden leer «en claro» dentro del archivo: copiarlo entero es la única forma de llevar las contraseñas de un ordenador a otro, no hay forma de consultarlas una a una.'],
+      ['mal', 'Si cada ordenador ha creado usuarios distintos mientras tanto', 'Copiar el archivo de uno encima del otro borra los usuarios que solo existían en el que sustituyes. Avisa antes a los compañeros que usen el otro ordenador.']],
+    sig: ['usuarios', 'otropc'], kw: 'inspector contraseña distinta dos ordenadores no coincide usuarios del portal red compartida duplicada'
+  },
+  {
+    id: 'opcriticas', e: '⛔', t: 'No tengo la clave de las «opciones críticas»', apps: ['pd'], q: 'resp',
+    s: 'Dentro de CONTROL, en el nivel administrador, algunas opciones están marcadas como críticas y piden una clave aparte de la del Inspector.',
+    pasos: [
+      P('Es una segunda clave, distinta de la del Inspector, pensada solo para acciones que no se pueden deshacer o que muestran datos delicados.'),
+      P('El resto de CONTROL (registrar, consultar, imprimir, novedades pendientes…) funciona igual sin esa clave: puedes seguir trabajando con normalidad.'),
+      P('Avisa al Administrador del Portal: es quien gestiona esa clave.')
+    ],
+    ojo: [['bien', 'No bloquea el trabajo diario', 'Las opciones críticas son pocas y siempre están aparte, nunca mezcladas con las tareas normales del turno.']],
+    sig: ['insp'], kw: 'opciones criticas clave extra administrador parte diario segunda contraseña'
+  },
+  {
+    id: 'novoculta', e: '🙈', t: 'No veo una novedad pendiente que debería estar', apps: ['pd'], q: 'todos',
+    s: 'Sabes que existe una novedad pendiente pero no sale en la lista, o una que estaba ha desaparecido sola.',
+    pasos: [
+      P('Cada novedad puede llevar una fecha de ' + B('Mostrar desde') + ': hasta que llega esa fecha, solo la ven Inspector y Administrador. En modo normal es correcto que todavía no se vea.'),
+      P('Cada novedad puede llevar también un ' + B('Vencimiento') + ' (fecha y hora): al cumplirse, se resuelve sola y pasa al historial en vez de seguir en la lista activa. Mira en el historial si ya venció.'),
+      P('Si crees que alguna de esas dos fechas está mal puesta, pide a un compañero con papel INSPECTOR que la revise y la corrija en CONTROL.')
+    ],
+    sig: ['config'], kw: 'novedad pendiente no sale no aparece mostrar desde vencimiento desaparece oculta'
   },
 
   // ---------------- PORTAL ----------------
@@ -898,6 +952,8 @@ function glosario() {
     ['Modo Inspector', 'El modo de una aplicación con las opciones de configuración y recuperación. Pide la contraseña del Inspector de esa aplicación y se cierra solo tras 10 minutos sin uso.'],
     ['CONFIGURAR', 'El modo del portal para cambiar sus aplicaciones, documentos, enlaces, usuarios y copias.'],
     ['DATOS-APP', 'Carpeta junto al .exe que recuerda dónde está la carpeta de datos de cada aplicación. No se borra ni se copia a otro ordenador.'],
+    ['USUARIOS DEL PORTAL.json', 'El archivo con los usuarios y contraseñas del portal (incluida la del Inspector). Está junto al .exe de cada instalación, no dentro de la carpeta de datos compartida: por eso, con el portal en dos ordenadores, cada uno puede tener su propia lista si no se ha puesto a mano en la carpeta de red.'],
+    ['Opciones críticas', 'Un grupo pequeño de opciones dentro de CONTROL, en el nivel administrador, que piden una clave aparte de la del Inspector por tratarse de acciones que no se pueden deshacer.'],
     ['Huella de control', 'Una comprobación que hace la aplicación para saber si un libro está completo y no se ha tocado fuera de ella.'],
     ['ABIERTO EN OTRO ORDENADOR', 'Marca que avisa si la misma aplicación está abierta en otro sitio, para no pisarse los cambios.'],
     ['SIN GUARDAR', 'Aviso de arriba cuando no se puede guardar (pendrive quitado, red caída…). Se guarda solo en cuanto vuelve.']
@@ -910,8 +966,8 @@ const SECCIONES = [
   ['Empieza aquí', ['reglas', 'extensiones', 'dondedatos']],
   ['No abre o se cuelga', ['colgada', 'apagon', 'noabre', 'appnoabre', 'config', 'html']],
   ['Mensajes en pantalla', ['enuso', 'singuardar', 'noguardar', 'conflicto', 'desaparecer', 'movida', 'norecuerda', 'danado', 'bd', 'ocupada', 'inactividad']],
-  ['Recuperar datos', ['restaurar', 'equivocada', 'perdida', 'libronuevo', 'fotos', 'aniopasado', 'servicio']],
-  ['Contraseñas y usuarios', ['usuarios', 'insp', 'sinconfigurar']],
+  ['Recuperar datos', ['restaurar', 'equivocada', 'perdida', 'libronuevo', 'fotos', 'difuminar', 'aniopasado', 'servicio', 'novoculta']],
+  ['Contraseñas y usuarios', ['usuarios', 'insp', 'sinconfigurar', 'inspred', 'opcriticas']],
   ['Portal', ['cfgcambiada', 'enlaces']],
   ['Otros problemas', ['virus', 'fecha', 'pantalla', 'imprimir']],
   ['Cambios y copias', ['copiaya', 'actualizar', 'otropc']],
@@ -970,12 +1026,15 @@ const DIAG = {
     ['Faltan fotos o imágenes', '', 'g:fotos'],
     ['No sale nada en Revisión de pulsadores', '', 'g:servicio'],
     ['Se ha perdido la carpeta de datos', 'Borrada, disco roto, pendrive perdido', 'g:perdida'],
-    ['La base de datos está dañada', '', 'g:bd']
+    ['La base de datos está dañada', '', 'g:bd'],
+    ['Falta una novedad pendiente', 'O ha desaparecido sola', 'g:novoculta']
   ] },
   claves: { p: '¿Qué pasa?', o: [
     ['No puedo entrar en el portal', 'Usuario bloqueado, contraseña olvidada, sesión caducada', 'g:usuarios'],
     ['No me sale CONFIGURAR ni el Modo Inspector', '', 'g:sinconfigurar'],
     ['Nadie sabe la contraseña del Inspector', 'De una aplicación', 'g:insp'],
+    ['La contraseña de Inspector no es la misma en los dos ordenadores', '', 'g:inspred'],
+    ['No tengo la clave de las opciones críticas', 'Dentro de CONTROL, nivel administrador', 'g:opcriticas'],
     ['El Parte diario pide contraseña de instalación', 'En un ordenador nuevo', 'g:norecuerda']
   ] },
   cambio: { p: '¿Qué vas a hacer?', o: [
@@ -1178,7 +1237,7 @@ function verAjustes() {
     '<label class="campo" for="c-t">Teléfono</label><input id="c-t" class="entrada" type="tel" value="' + esc(c.tel || '') + '" placeholder="+34 600 000 000">' +
     '<div class="acciones" style="margin-top:14px"><button class="boton" id="c-g">Guardar</button><button class="boton sec" id="c-b">Borrar</button></div></div>' +
     '<div class="tarjeta"><b>Pasos marcados</b><p style="margin:6px 0 10px">Los pasos que marcas en cada guía se recuerdan en este móvil.</p><button class="boton sec" id="c-p">Desmarcar todos los pasos</button></div>' +
-    '<p class="pie">SOS Portal · manual de recuperación · v2</p>';
+    '<p class="pie">SOS Portal · manual de recuperación · v4</p>';
   $('#c-g').onclick = () => { mem.set('contacto', { nombre: $('#c-n').value.trim(), tel: $('#c-t').value.trim() }); ir(''); };
   $('#c-b').onclick = () => { mem.set('contacto', {}); verAjustes(); };
   $('#c-p').onclick = () => { GUIAS.forEach(g => mem.set('pasos-' + g.id, [])); $('#c-p').textContent = 'Hecho ✓'; };
