@@ -435,6 +435,17 @@ const GUIAS = [
     ojo: [['mal', 'Nunca a la vez', 'No abras la misma aplicación a la vez en el programa y en el navegador.']],
     sig: ['enuso', 'libronuevo'], kw: 'chrome edge navegador html version pagina'
   },
+  {
+    id: 'edgecargando', e: '🌀', t: 'El portal o una aplicación se quedan en «Cargando…» y no terminan de abrir', apps: ['portal'], q: 'todos',
+    s: 'Al abrir el portal o una de sus aplicaciones portables (HTML), la pantalla se queda parada en «Cargando…» sin llegar a mostrar nada.',
+    pasos: [
+      P('Es un problema conocido de <b>Microsoft Edge</b>: tras algunas actualizaciones del navegador, deja las aplicaciones portables (HTML) colgadas en «Cargando…».'),
+      P('Usa siempre <b>Google Chrome</b> para el portal y sus aplicaciones portables en HTML; es el navegador recomendado, no Edge.'),
+      P('Si usas la versión de escritorio (' + A('PORTAL DE SEGURIDAD.exe') + '), este problema no debería darse: no depende de Chrome ni de Edge para funcionar.')
+    ],
+    ojo: [['aviso', 'Dos versiones distintas', 'El portal existe como programa de escritorio (.exe, recomendado) y como versión portable en HTML (para abrir en un navegador). Si tienes la opción, usa siempre la versión .exe.']],
+    sig: ['appnoabre', 'noabre'], kw: 'cargando no termina de cargar edge navegador se queda colgado pantalla en blanco actualizacion chrome'
+  },
 
   // ---------------- MENSAJES EN PANTALLA ----------------
   {
@@ -796,6 +807,29 @@ const GUIAS = [
     ],
     sig: ['config'], kw: 'documento plano carpeta enlace no abre portal ruta movido'
   },
+  {
+    id: 'appoculta', e: '🫥', t: 'Ha desaparecido una aplicación del portal', apps: ['portal'], q: 'todos',
+    s: 'Una aplicación que antes estaba en el portal (Parte diario, Pertenencias, Objetos perdidos, Revisión de pulsadores, Llavero…) ya no sale en la pantalla principal.',
+    pasos: [
+      P('No se ha borrado nada: cada aplicación se puede <b>ACTIVAR</b> u <b>OCULTAR</b> por separado, para mostrarla u ocultarla a demanda según haga falta.'),
+      P('Ese interruptor sale en ' + R('CONFIGURAR') + ', junto a cada aplicación, solo para quien tiene papel INSPECTOR o Administrador.') +
+        dlg('CONFIGURAR', 'Aplicaciones del portal\n\nPARTE DIARIO · ACTIVA\nPERTENENCIAS · ACTIVA\nOBJETOS PERDIDOS · OCULTA ←\nREVISIÓN DE PULSADORES · ACTIVA\nLLAVERO · ACTIVA', ['Cancelar', 'GUARDAR'], { ic: '🧩' }),
+      P('Pide a un compañero con ese papel que la vuelva a poner en <b>ACTIVA</b> y pulse ' + B('GUARDAR') + '.')
+    ],
+    ojo: [['bien', 'Los datos siguen intactos', 'Ocultar una aplicación solo la quita de la pantalla del portal: la carpeta de datos y todo lo guardado en ella siguen donde estaban.']],
+    sig: ['sinconfigurar', 'cfgcambiada'], kw: 'aplicacion desaparecida oculta activa activar mostrar app que falta no sale icono'
+  },
+  {
+    id: 'widgets', e: '🧩', t: 'Un widget no sale, está mal colocado o no tiene el tamaño que quiero', apps: ['portal'], q: 'insp',
+    s: 'En la pantalla principal del portal faltan o sobran widgets (tiempo, avisos del día, turno actual, teléfonos frecuentes, resumen del día, novedades pendientes), o uno se ve mal.',
+    pasos: [
+      P('Los widgets se activan, desactivan y ordenan en ' + R('CONFIGURAR ▸ WIDGETS') + ', con papel INSPECTOR o Administrador.'),
+      P('Cada widget tiene <b>alto y ancho configurables</b> y una opción para ocupar <b>todo el ancho</b> de la página: si uno sale muy pequeño o cortado, prueba a darle más tamaño o marca esa opción.'),
+      P('El orden de la lista en CONFIGURAR ▸ WIDGETS es el mismo con el que aparecen en la pantalla principal: cambia el orden ahí para reordenarlos.'),
+      P('El widget del tiempo necesita que ese ordenador tenga <b>conexión a internet</b>; si no carga, el resto del portal sigue funcionando igual sin ella.')
+    ],
+    sig: ['sinconfigurar', 'cfgcambiada'], kw: 'widget no aparece tamaño orden tiempo aemet avisos turno actual telefonos frecuentes resumen del dia novedades pendientes configurar widgets'
+  },
 
   // ---------------- OTROS PROBLEMAS ----------------
   {
@@ -840,6 +874,17 @@ const GUIAS = [
       P('Desde el visor de PDF también se puede imprimir con su botón de imprimir.')
     ],
     sig: ['dondedatos'], kw: 'imprimir impresora no imprime pdf donde esta listados'
+  },
+  {
+    id: 'pdffotos', e: '🖼️', t: 'En un PDF del Parte diario solo se ve una de varias fotos', apps: ['pd'], q: 'todos',
+    s: 'Un PDF exportado con varias fotos (por ejemplo 4) solo muestra una de ellas al abrirlo, aunque en la aplicación están todas.',
+    pasos: [
+      P('Puede ser cosa del <b>lector de PDF</b> del ordenador, no del PDF en sí: algunos lectores no dibujan bien varias imágenes seguidas en la misma página.'),
+      P('Antes de pensar que faltan fotos, prueba a abrir el mismo PDF con otro lector (arrástralo a una pestaña de Chrome, o ábrelo con Adobe Acrobat Reader si está instalado).'),
+      P('Si sigue faltando con otro lector, entra en Modo Inspector y mira en las imágenes guardadas de ese registro si esa foto en concreto está realmente ahí.')
+    ],
+    ojo: [['aviso', 'No repitas el PDF a lo loco', 'Antes de volver a generarlo, confirma con otro lector si de verdad falta la imagen o es solo cómo la pinta ese lector en concreto.']],
+    sig: ['fotos', 'imprimir'], kw: 'pdf fotos faltan una de varias no se ven todas las imagenes lector de pdf'
   },
 
   // ---------------- CAMBIOS Y COPIAS ----------------
@@ -964,12 +1009,12 @@ function glosario() {
 // ---------- secciones de la pantalla de inicio ----------
 const SECCIONES = [
   ['Empieza aquí', ['reglas', 'extensiones', 'dondedatos']],
-  ['No abre o se cuelga', ['colgada', 'apagon', 'noabre', 'appnoabre', 'config', 'html']],
+  ['No abre o se cuelga', ['colgada', 'apagon', 'noabre', 'appnoabre', 'config', 'html', 'edgecargando']],
   ['Mensajes en pantalla', ['enuso', 'singuardar', 'noguardar', 'conflicto', 'desaparecer', 'movida', 'norecuerda', 'danado', 'bd', 'ocupada', 'inactividad']],
   ['Recuperar datos', ['restaurar', 'equivocada', 'perdida', 'libronuevo', 'fotos', 'difuminar', 'aniopasado', 'servicio', 'novoculta']],
   ['Contraseñas y usuarios', ['usuarios', 'insp', 'sinconfigurar', 'inspred', 'opcriticas']],
-  ['Portal', ['cfgcambiada', 'enlaces']],
-  ['Otros problemas', ['virus', 'fecha', 'pantalla', 'imprimir']],
+  ['Portal', ['cfgcambiada', 'enlaces', 'appoculta', 'widgets']],
+  ['Otros problemas', ['virus', 'fecha', 'pantalla', 'imprimir', 'pdffotos']],
   ['Cambios y copias', ['copiaya', 'actualizar', 'otropc']],
   ['Referencia', ['donde', 'glosario', 'instalar']]
 ];
@@ -993,7 +1038,8 @@ const DIAG = {
     ['Una aplicación se ha colgado', 'En blanco, no responde', 'g:colgada'],
     ['Se fue la luz o se apagó', 'Con la aplicación abierta', 'g:apagon'],
     ['Una aplicación pide la carpeta', 'Pantalla de inicio con botones', 'q:carpeta'],
-    ['Una aplicación da error al abrir', 'No se ha podido abrir…', 'g:danado']
+    ['Una aplicación da error al abrir', 'No se ha podido abrir…', 'g:danado'],
+    ['Se queda en «Cargando…»', 'No termina de abrir', 'g:edgecargando']
   ] },
   carpeta: { p: '¿Qué dice la pantalla?', o: [
     ['«Carpeta de datos: …» con un botón ABRIR…', 'Y luego «ya no está en…: búscala»', 'g:movida'],
@@ -1027,7 +1073,8 @@ const DIAG = {
     ['No sale nada en Revisión de pulsadores', '', 'g:servicio'],
     ['Se ha perdido la carpeta de datos', 'Borrada, disco roto, pendrive perdido', 'g:perdida'],
     ['La base de datos está dañada', '', 'g:bd'],
-    ['Falta una novedad pendiente', 'O ha desaparecido sola', 'g:novoculta']
+    ['Falta una novedad pendiente', 'O ha desaparecido sola', 'g:novoculta'],
+    ['En un PDF solo sale una de varias fotos', '', 'g:pdffotos']
   ] },
   claves: { p: '¿Qué pasa?', o: [
     ['No puedo entrar en el portal', 'Usuario bloqueado, contraseña olvidada, sesión caducada', 'g:usuarios'],
@@ -1047,7 +1094,9 @@ const DIAG = {
     ['La fecha u hora está mal', '', 'g:fecha'],
     ['Se ve muy grande o muy pequeña', '', 'g:pantalla'],
     ['No imprime o no encuentro el PDF', '', 'g:imprimir'],
-    ['Un documento del portal no abre', '', 'g:enlaces']
+    ['Un documento del portal no abre', '', 'g:enlaces'],
+    ['Ha desaparecido una aplicación del portal', 'No se ve en la pantalla principal', 'g:appoculta'],
+    ['Falta o sobra un widget', 'En la pantalla principal del portal', 'g:widgets']
   ] }
 };
 
@@ -1237,7 +1286,7 @@ function verAjustes() {
     '<label class="campo" for="c-t">Teléfono</label><input id="c-t" class="entrada" type="tel" value="' + esc(c.tel || '') + '" placeholder="+34 600 000 000">' +
     '<div class="acciones" style="margin-top:14px"><button class="boton" id="c-g">Guardar</button><button class="boton sec" id="c-b">Borrar</button></div></div>' +
     '<div class="tarjeta"><b>Pasos marcados</b><p style="margin:6px 0 10px">Los pasos que marcas en cada guía se recuerdan en este móvil.</p><button class="boton sec" id="c-p">Desmarcar todos los pasos</button></div>' +
-    '<p class="pie">SOS Portal · manual de recuperación · v4</p>';
+    '<p class="pie">SOS Portal · manual de recuperación · v5</p>';
   $('#c-g').onclick = () => { mem.set('contacto', { nombre: $('#c-n').value.trim(), tel: $('#c-t').value.trim() }); ir(''); };
   $('#c-b').onclick = () => { mem.set('contacto', {}); verAjustes(); };
   $('#c-p').onclick = () => { GUIAS.forEach(g => mem.set('pasos-' + g.id, [])); $('#c-p').textContent = 'Hecho ✓'; };
