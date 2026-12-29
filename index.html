@@ -995,7 +995,11 @@ function glosario() {
     ['Copia espejo', 'Una segunda carpeta (otro pendrive o la red) donde la aplicación copia sola el libro y las imágenes, por si falla el disco.'],
     ['COPIA PORTAL', 'La copia de todo (portal y carpetas de datos de todas las aplicaciones) que se hace desde CONFIGURAR ▸ COPIA DE SEGURIDAD.'],
     ['Modo Inspector', 'El modo de una aplicación con las opciones de configuración y recuperación. Pide la contraseña del Inspector de esa aplicación y se cierra solo tras 10 minutos sin uso.'],
-    ['Modo Administrador', 'Un nivel por encima del Inspector, dentro de CONTROL. Gestiona las contraseñas de ADMINISTRADOR/INSPECTOR de todas las aplicaciones y las «opciones críticas». Su contraseña no se explica en esta guía por seguridad: pregúntale al Administrador del Portal.'],
+    ['Modo Administrador', 'Un nivel por encima del Inspector, dentro de CONTROL. Su contraseña no se explica aquí por seguridad: pregúntale al Administrador del Portal.<br><br>' +
+      '<b>Jerarquía:</b> el Inspector gestiona su propia contraseña y crea usuarios de su nivel o inferior (usuarios normales). Solo el Administrador gestiona, de forma centralizada desde el Portal, las contraseñas de ADMINISTRADOR e INSPECTOR de <b>todas</b> las aplicaciones a la vez (no app por app). El Inspector también activa y desactiva usuarios del portal; el modo usuario normal no tiene botón «Mi contraseña» (solo se pone al estrenarla): si hace falta otra, la genera el Inspector, para que nadie cambie la de un compañero que dejó la sesión abierta.<br><br>' +
+      '<b>Acceso unificado:</b> quien entra como Inspector o Administrador a nivel de portal ya está dentro de las 6 aplicaciones, sin volver a dar contraseña app por app. Con los usuarios del portal desactivados (sin sesión), entrar en CONTROL de cualquier aplicación pide usuario y contraseña de un usuario del portal con papel Inspector, más un acceso a modo administrador equivalente al del propio portal.<br><br>' +
+      '<b>Solo el Administrador:</b> las «opciones críticas» de CONTROL (acciones que no se pueden deshacer o que muestran datos delicados), empezando por el Parte Diario, protegidas con una clave aparte de la del Inspector.<br><br>' +
+      '<b>Junto con el Inspector (no en exclusiva):</b> activar/ocultar aplicaciones del portal con el interruptor ACTIVA/OCULTA, y configurar los widgets de la pantalla principal (orden, alto, ancho y ancho completo).'],
     ['CONFIGURAR', 'El modo del portal para cambiar sus aplicaciones, documentos, enlaces, usuarios y copias.'],
     ['DATOS-APP', 'Carpeta junto al .exe que recuerda dónde está la carpeta de datos de cada aplicación. No se borra ni se copia a otro ordenador.'],
     ['USUARIOS DEL PORTAL.json', 'El archivo con los usuarios y contraseñas del portal (incluida la del Inspector). Está junto al .exe de cada instalación, no dentro de la carpeta de datos compartida: por eso, con el portal en dos ordenadores, cada uno puede tener su propia lista si no se ha puesto a mano en la carpeta de red.'],
@@ -1287,7 +1291,7 @@ function verAjustes() {
     '<label class="campo" for="c-t">Teléfono</label><input id="c-t" class="entrada" type="tel" value="' + esc(c.tel || '') + '" placeholder="+34 600 000 000">' +
     '<div class="acciones" style="margin-top:14px"><button class="boton" id="c-g">Guardar</button><button class="boton sec" id="c-b">Borrar</button></div></div>' +
     '<div class="tarjeta"><b>Pasos marcados</b><p style="margin:6px 0 10px">Los pasos que marcas en cada guía se recuerdan en este móvil.</p><button class="boton sec" id="c-p">Desmarcar todos los pasos</button></div>' +
-    '<p class="pie">SOS Portal · manual de recuperación · v6</p>';
+    '<p class="pie">SOS Portal · manual de recuperación · v7</p>';
   $('#c-g').onclick = () => { mem.set('contacto', { nombre: $('#c-n').value.trim(), tel: $('#c-t').value.trim() }); ir(''); };
   $('#c-b').onclick = () => { mem.set('contacto', {}); verAjustes(); };
   $('#c-p').onclick = () => { GUIAS.forEach(g => mem.set('pasos-' + g.id, [])); $('#c-p').textContent = 'Hecho ✓'; };
